@@ -1,0 +1,1091 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Huy Phạm — AI Engineer · Business Analyst · Fintech</title>
+<meta name="description" content="Portfolio của Huy Phạm (Phạm Quang Huy): AI Engineer & Business Analyst trong lĩnh vực Fintech. Dự án AI, RAG, Computer Vision, IoT và sản phẩm tài chính.">
+<meta property="og:title" content="Huy Phạm — AI Engineer · BA · Fintech">
+<meta property="og:description" content="PAST: AI Engineer & IoT Embedded → PRESENT: AI Eng + BA · Fintech → FUTURE: PM · PS">
+<meta property="og:image" content="images/oms-algo.jpg">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%2310b981'/><text x='50%25' y='56%25' text-anchor='middle' dominant-baseline='middle' font-family='monospace' font-weight='700' font-size='34' fill='%230a0c0f'>H</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#08090b; --panel:#0f1115; --panel-2:#14171d; --line:#1e232b; --line-2:#2a313b;
+  --text:#e7e9ee; --muted:#8a93a3; --dim:#5b6372;
+  --acc:#10b981; --acc-2:#34d399; --acc-soft:rgba(16,185,129,.12);
+  --amber:#f5b041; --amber-soft:rgba(245,176,65,.12);
+  --blue:#60a5fa; --blue-soft:rgba(96,165,250,.12);
+  --radius:14px;
+  --text-2:#c3c8d2; --text-3:#b7bdc8; --grid:rgba(255,255,255,.018); --nav-bg:rgba(15,17,21,.82); --shot-bg:#0c0e12; --av-a:#1b2a24; --av-b:#12161c;
+  --mono:"JetBrains Mono",ui-monospace,monospace;
+}
+html[data-mode=light]{
+  --bg:#f4f6f8; --panel:#ffffff; --panel-2:#f3f5f8; --line:#e2e6ec; --line-2:#cfd6df;
+  --text:#0f1419; --muted:#5a6472; --dim:#8a93a2;
+  --acc:#059669; --acc-2:#047857; --acc-soft:rgba(5,150,105,.10);
+  --amber:#b45309; --amber-soft:rgba(180,83,9,.10);
+  --blue:#2563eb; --blue-soft:rgba(37,99,235,.10);
+  --text-2:#2f3742; --text-3:#3c4552; --grid:rgba(15,20,25,.035); --nav-bg:rgba(255,255,255,.85); --av-a:#e3f3ec; --av-b:#f3f5f8;
+}
+html[data-mode=light] .btn.primary{color:#fff}
+html[data-mode=light] .filters button.on{color:#fff}
+html[data-mode=light] .proj:hover{box-shadow:0 20px 40px -26px rgba(15,20,25,.35)}
+html[data-mode=light] .art{--shot-bg:#eef1f5}
+html[lang=ja] body{font-family:"Be Vietnam Pro","Noto Sans JP",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{transition:background .3s,color .3s;background:var(--bg);color:var(--text);font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:15.5px;line-height:1.65;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;
+  background:
+    radial-gradient(900px 500px at 85% -10%,rgba(16,185,129,.10),transparent 60%),
+    radial-gradient(700px 400px at -10% 110%,rgba(96,165,250,.07),transparent 60%),
+    linear-gradient(var(--grid) 1px,transparent 1px) 0 0/100% 40px,
+    linear-gradient(90deg,var(--grid) 1px,transparent 1px) 0 0/40px 100%;}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.mono{font-family:var(--mono)}
+
+/* ===== LAYOUT ===== */
+.shell{max-width:1240px;margin:0 auto;padding:32px 24px 60px;display:grid;grid-template-columns:300px 1fr;gap:28px;align-items:start}
+
+/* ===== SIDEBAR ===== */
+aside{position:sticky;top:24px;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:26px 22px;overflow:hidden}
+aside::before{content:"";position:absolute;inset:0 0 auto 0;height:90px;background:linear-gradient(135deg,rgba(16,185,129,.22),rgba(96,165,250,.12));border-bottom:1px solid var(--line)}
+.avatar{position:relative;width:112px;height:112px;margin:18px auto 14px;border-radius:28px;background:linear-gradient(145deg,var(--av-a),var(--av-b));border:1px solid var(--line-2);display:grid;place-items:center;overflow:hidden;box-shadow:0 10px 30px -10px rgba(16,185,129,.35)}
+.avatar span{font-family:var(--mono);font-weight:600;font-size:34px;color:var(--acc-2)}
+.avatar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.status{position:absolute;right:-2px;bottom:-2px}
+.who{text-align:center;position:relative}
+.who h1{font-size:22px;font-weight:700;letter-spacing:-.01em}
+.who .alias{font-family:var(--mono);font-size:12.5px;color:var(--muted)}
+.role-pill{display:inline-flex;align-items:center;gap:8px;margin-top:12px;padding:6px 12px;border-radius:999px;background:var(--acc-soft);color:var(--acc-2);font-size:12.5px;font-weight:600;border:1px solid rgba(16,185,129,.25)}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 0 rgba(16,185,129,.6);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 8px rgba(16,185,129,0)}100%{box-shadow:0 0 0 0 rgba(16,185,129,0)}}
+.sep{height:1px;background:var(--line);margin:20px 0}
+.contacts{list-style:none;display:grid;gap:14px}
+.contacts li{display:grid;grid-template-columns:36px 1fr;gap:12px;align-items:center}
+.ic{width:36px;height:36px;border-radius:10px;background:var(--panel-2);border:1px solid var(--line);display:grid;place-items:center;color:var(--acc-2)}
+.ic svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.contacts small{display:block;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);font-family:var(--mono)}
+.contacts a,.contacts p{font-size:13.5px;color:var(--text);word-break:break-all}
+.contacts a:hover{color:var(--acc-2)}
+.socials{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+.soc{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;background:var(--panel-2);border:1px solid var(--line);color:var(--muted);transition:.2s}
+.soc svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.soc:hover{color:var(--bg);background:var(--acc);border-color:var(--acc);transform:translateY(-2px)}
+.cv-btns{display:grid;gap:8px;margin-top:18px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;padding:10px 14px;border-radius:10px;font-size:13.5px;font-weight:600;border:1px solid var(--line-2);background:var(--panel-2);transition:.2s}
+.btn svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.btn.primary{background:var(--acc);color:#04130d;border-color:var(--acc)}
+.btn:hover{border-color:var(--acc);color:var(--acc-2)}
+.btn.primary:hover{background:var(--acc-2);color:#04130d}
+
+/* ===== MAIN ===== */
+main{min-width:0}
+.topnav{position:sticky;top:24px;z-index:20;display:flex;gap:8px;align-items:center;justify-content:space-between;padding:6px;background:var(--nav-bg);backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:14px;margin-bottom:24px}
+.tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;min-width:0}
+.tabs::-webkit-scrollbar{display:none}
+.ctrl{display:flex;gap:6px;align-items:center;flex:none}
+.seg{display:flex;padding:3px;border-radius:9px;background:var(--panel-2);border:1px solid var(--line)}
+.seg button,.mode{font:inherit;font-size:12px;font-weight:600;border:0;background:transparent;color:var(--muted);cursor:pointer;border-radius:6px;transition:.2s}
+.seg button{padding:5px 8px}
+.seg button:hover,.mode:hover{color:var(--text)}
+.seg button.on{background:var(--acc);color:#fff}
+.mode{width:34px;height:34px;display:grid;place-items:center;background:var(--panel-2);border:1px solid var(--line);border-radius:9px}
+.mode svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.mode .sun{display:none}
+html[data-mode=light] .mode .sun{display:block}
+html[data-mode=light] .mode .moon{display:none}
+button:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.topnav a{flex:none;padding:9px 16px;border-radius:9px;font-size:13.5px;font-weight:500;color:var(--muted);transition:.2s}
+.topnav a:hover{color:var(--text)}
+.topnav a.active{background:var(--panel-2);color:var(--acc-2);box-shadow:inset 0 0 0 1px var(--line-2)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:34px}
+section.card{margin-bottom:24px}
+.kicker{font-family:var(--mono);font-size:12px;color:var(--acc-2);letter-spacing:.06em}
+h2{font-size:28px;font-weight:700;letter-spacing:-.015em;margin:6px 0 4px;display:flex;align-items:center;gap:12px}
+h2::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line-2),transparent)}
+.sub{color:var(--muted);margin-bottom:26px}
+h3.blk{font-size:16px;font-weight:600;margin:34px 0 16px;display:flex;align-items:center;gap:10px}
+h3.blk .ic{width:30px;height:30px;border-radius:8px}
+h3.blk .ic svg{width:15px;height:15px}
+
+/* HERO */
+.hero{position:relative;overflow:hidden}
+.prompt{font-family:var(--mono);font-size:13px;color:var(--muted);margin-bottom:18px}
+.prompt b{color:var(--acc-2);font-weight:500}
+.prompt .cursor{display:inline-block;width:8px;height:15px;background:var(--acc);vertical-align:-2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.hero h2{font-size:clamp(28px,3.6vw,40px);line-height:1.18;display:block}
+.hero h2::after{display:none}
+.hero h2 em{font-style:normal;background:linear-gradient(90deg,var(--acc-2),var(--blue));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lead{margin-top:16px;color:var(--text-2);max-width:720px;font-size:16px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:28px}
+.stat{background:var(--panel-2);border:1px solid var(--line);border-radius:12px;padding:16px}
+.stat b{display:block;font-size:24px;font-weight:700;color:var(--text);font-family:var(--mono)}
+.stat span{font-size:12.5px;color:var(--muted)}
+
+/* TRAJECTORY */
+.traj{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;position:relative;margin-top:8px}
+.traj::before{content:"";position:absolute;left:6%;right:6%;top:30px;height:2px;background:linear-gradient(90deg,var(--line-2),var(--acc) 50%,var(--amber));z-index:0}
+.stage{position:relative;z-index:1;background:var(--panel-2);border:1px solid var(--line);border-radius:14px;padding:18px 18px 20px}
+.stage .tag{display:inline-block;font-family:var(--mono);font-size:11.5px;font-weight:600;letter-spacing:.12em;padding:4px 10px;border-radius:6px;background:var(--bg);border:1px solid var(--line-2);color:var(--muted)}
+.stage h4{font-size:17px;font-weight:700;margin:14px 0 4px;line-height:1.3}
+.stage .yr{font-family:var(--mono);font-size:12px;color:var(--dim)}
+.stage p{font-size:13.5px;color:var(--muted);margin-top:8px}
+.stage.now{border-color:rgba(16,185,129,.45);background:linear-gradient(180deg,rgba(16,185,129,.08),rgba(16,185,129,0) 60%),var(--panel-2)}
+.stage.now .tag{color:var(--acc-2);border-color:rgba(16,185,129,.4);background:var(--acc-soft)}
+.stage.next{border-style:dashed;border-color:rgba(245,176,65,.45)}
+.stage.next .tag{color:var(--amber);border-color:rgba(245,176,65,.4);background:var(--amber-soft)}
+.stage.next h4{color:var(--amber)}
+
+/* SERVICES */
+.svc{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.svc>div{background:var(--panel-2);border:1px solid var(--line);border-radius:14px;padding:20px;display:grid;grid-template-columns:42px 1fr;gap:14px}
+.svc .ic{width:42px;height:42px;border-radius:12px}
+.svc h4{font-size:15px;font-weight:600}
+.svc p{font-size:13.5px;color:var(--muted);margin-top:4px}
+
+/* TIMELINE */
+.tl{position:relative;padding-left:28px}
+.tl::before{content:"";position:absolute;left:7px;top:8px;bottom:8px;width:2px;background:var(--line)}
+.tl-item{position:relative;padding-bottom:26px}
+.tl-item:last-child{padding-bottom:0}
+.tl-item::before{content:"";position:absolute;left:-27px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:2px solid var(--line-2)}
+.tl-item.on::before{border-color:var(--acc);background:var(--acc-soft);box-shadow:0 0 0 4px rgba(16,185,129,.08)}
+.tl-head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline}
+.tl-item h4{font-size:16.5px;font-weight:600}
+.tl-item .org{color:var(--acc-2);font-weight:500;font-size:14.5px}
+.when{font-family:var(--mono);font-size:12px;color:var(--muted);background:var(--panel-2);border:1px solid var(--line);padding:3px 9px;border-radius:6px;white-space:nowrap}
+.tl-item ul{list-style:none;margin-top:10px;display:grid;gap:6px}
+.tl-item li{position:relative;padding-left:18px;font-size:14.5px;color:var(--text-2)}
+.tl-item li::before{content:"▹";position:absolute;left:0;color:var(--acc);font-size:13px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.chip{font-family:var(--mono);font-size:11.5px;padding:3px 9px;border-radius:6px;background:var(--panel-2);border:1px solid var(--line);color:var(--muted)}
+
+/* SKILLS */
+.skills{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.sk{background:var(--panel-2);border:1px solid var(--line);border-radius:14px;padding:18px}
+.sk h4{font-size:14px;font-weight:600;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center}
+.sk h4 span{font-family:var(--mono);font-size:11px;color:var(--dim);font-weight:400}
+.sk .chips{margin-top:0}
+.sk .chip{color:var(--text-2)}
+.sk.hl .chip{border-color:rgba(16,185,129,.3);color:var(--acc-2);background:var(--acc-soft)}
+
+/* FILTERS */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.filters button{font:inherit;font-size:13px;font-weight:500;padding:7px 14px;border-radius:999px;border:1px solid var(--line-2);background:transparent;color:var(--muted);cursor:pointer;transition:.2s}
+.filters button:hover{color:var(--text)}
+.filters button.on{background:var(--acc);border-color:var(--acc);color:#04130d}
+
+/* PROJECTS */
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.proj{background:var(--panel-2);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,border-color .25s,box-shadow .25s}
+.proj:hover{transform:translateY(-4px);border-color:var(--line-2);box-shadow:0 20px 40px -24px rgba(0,0,0,.8)}
+.proj.feat{grid-column:span 2}
+.shot{position:relative;aspect-ratio:16/9;overflow:hidden;background:var(--shot-bg);border-bottom:1px solid var(--line)}
+.proj.feat .shot{aspect-ratio:21/9}
+.shot img{width:100%;height:100%;object-fit:cover;object-position:top left;transition:transform .5s}
+.proj:hover .shot img{transform:scale(1.04)}
+.shot .badge{position:absolute;left:12px;top:12px;font-family:var(--mono);font-size:11px;font-weight:600;padding:4px 9px;border-radius:6px;background:rgba(8,9,11,.8);backdrop-filter:blur(6px);border:1px solid var(--line-2);color:var(--acc-2)}
+.art{display:grid;place-items:center;height:100%;font-family:var(--mono);color:var(--dim);font-size:12px;position:relative}
+.art .glyph{font-size:44px;font-weight:600;color:var(--acc-2);opacity:.9;letter-spacing:-.02em}
+.art-grad-1{background:radial-gradient(circle at 30% 30%,rgba(16,185,129,.25),transparent 55%),radial-gradient(circle at 80% 80%,rgba(96,165,250,.2),transparent 50%),var(--shot-bg)}
+.art-grad-2{background:radial-gradient(circle at 70% 30%,rgba(245,176,65,.2),transparent 55%),radial-gradient(circle at 20% 80%,rgba(16,185,129,.18),transparent 50%),var(--shot-bg)}
+.art-grad-3{background:radial-gradient(circle at 50% 40%,rgba(96,165,250,.25),transparent 55%),var(--shot-bg)}
+.pbody{padding:20px 20px 22px;display:flex;flex-direction:column;flex:1}
+.pmeta{display:flex;justify-content:space-between;gap:10px;font-family:var(--mono);font-size:11.5px;color:var(--dim);letter-spacing:.04em}
+.pmeta .cat{color:var(--amber)}
+.proj h4{font-size:18px;font-weight:700;margin:8px 0 6px;line-height:1.3}
+.proj .role{font-size:12.5px;color:var(--acc-2);margin-bottom:8px}
+.proj p{font-size:14px;color:var(--text-3)}
+.proj .chips{margin-top:auto;padding-top:16px}
+.plinks{display:flex;gap:14px;margin-top:14px;font-size:13px;font-weight:500}
+.plinks a{display:inline-flex;align-items:center;gap:6px;color:var(--muted);transition:.2s}
+.plinks a svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.plinks a:hover{color:var(--acc-2)}
+.hide{display:none!important}
+
+/* MORE REPOS */
+.mini{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+.mini a{background:var(--panel-2);border:1px solid var(--line);border-radius:12px;padding:14px 16px;transition:.2s;display:block}
+.mini a:hover{border-color:var(--acc)}
+.mini b{font-size:13.5px;font-weight:600;display:block;font-family:var(--mono);word-break:break-all}
+.mini span{font-size:12.5px;color:var(--muted)}
+.mini i{font-style:normal;font-family:var(--mono);font-size:11px;color:var(--dim);display:block;margin-top:6px}
+
+/* ACHIEVEMENTS */
+.ach{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.a-item{display:grid;grid-template-columns:44px 1fr;gap:14px;background:var(--panel-2);border:1px solid var(--line);border-radius:14px;padding:16px}
+.a-ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:20px;background:var(--bg);border:1px solid var(--line-2)}
+.a-item.gold .a-ic{background:var(--amber-soft);border-color:rgba(245,176,65,.35)}
+.a-item h4{font-size:14.5px;font-weight:600;line-height:1.4}
+.a-item p{font-size:13px;color:var(--muted);margin-top:3px}
+.a-item .when{display:inline-block;margin-top:8px;font-size:11px}
+
+/* CONTACT */
+.cta{display:grid;grid-template-columns:1.2fr 1fr;gap:16px}
+.cta-main{background:linear-gradient(135deg,rgba(16,185,129,.14),rgba(96,165,250,.08));border:1px solid rgba(16,185,129,.3);border-radius:16px;padding:28px}
+.cta-main h4{font-size:22px;font-weight:700;line-height:1.3}
+.cta-main p{color:var(--text-2);margin-top:8px}
+.cta-main .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.cta-list{display:grid;gap:10px}
+.cta-list a{display:grid;grid-template-columns:36px 1fr auto;gap:12px;align-items:center;background:var(--panel-2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;transition:.2s}
+.cta-list a:hover{border-color:var(--acc);transform:translateX(3px)}
+.cta-list b{font-size:14px;font-weight:600;display:block}
+.cta-list small{font-size:12px;color:var(--muted)}
+.cta-list .arr{color:var(--dim);font-family:var(--mono)}
+footer{text-align:center;font-family:var(--mono);font-size:12px;color:var(--dim);padding-top:16px}
+
+
+/* TABS — chỉ hiện mục đang chọn */
+.js main section.tab{display:none}
+.js main section.tab.show{display:block;animation:tabin .35s ease}
+@keyframes tabin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.topnav a{cursor:pointer}
+
+/* REVEAL */
+.js .rv{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
+.js .rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none;transition:none}*{animation:none!important}}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width:1020px){
+  .shell{grid-template-columns:1fr}
+  aside{position:relative;top:0}
+  .side-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
+  .side-grid .sep.mid{display:none}
+}
+@media (max-width:720px){
+  .shell{padding:14px 12px 40px;gap:16px}
+  .card{padding:22px 18px;border-radius:16px}
+  .side-grid{grid-template-columns:1fr;gap:0}
+  .side-grid .sep.mid{display:block}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .traj,.svc,.skills,.grid,.ach,.mini,.cta{grid-template-columns:1fr}
+  .traj::before{display:none}
+  .proj.feat{grid-column:auto}
+  .proj.feat .shot{aspect-ratio:16/9}
+  .topnav{top:8px}
+  .seg button{padding:5px 6px}
+  h2{font-size:23px}
+}
+@media print{
+  body::before,.topnav,.filters,.cv-btns{display:none}
+  .js .rv{opacity:1;transform:none}
+  .js main section.tab{display:block!important}
+  aside{position:relative}
+}
+
+/* ================= MODERN TECH LAYER ================= */
+@property --ang{syntax:'<angle>';inherits:false;initial-value:0deg}
+:root{--glass:rgba(13,15,19,.72);--glass-2:rgba(20,23,29,.66);--spot:rgba(16,185,129,.16);--edge:rgba(255,255,255,.06);--tok-k:#c084fc;--tok-s:#34d399;--tok-p:#60a5fa;--tok-n:#f5b041;--tok-c:#5b6372}
+html[data-mode=light]{--glass:rgba(255,255,255,.74);--glass-2:rgba(246,248,250,.8);--spot:rgba(5,150,105,.10);--edge:rgba(15,20,25,.06);--tok-k:#7c3aed;--tok-s:#047857;--tok-p:#1d4ed8;--tok-n:#b45309;--tok-c:#8a93a2}
+#bg{position:fixed;inset:0;z-index:-1;pointer-events:none}
+body::before{z-index:-2}
+.card,aside{background:var(--glass);backdrop-filter:blur(16px) saturate(140%);-webkit-backdrop-filter:blur(16px) saturate(140%);box-shadow:inset 0 1px 0 var(--edge),0 24px 60px -30px rgba(0,0,0,.55)}
+html[data-mode=light] .card,html[data-mode=light] aside{box-shadow:inset 0 1px 0 #fff,0 24px 60px -34px rgba(15,20,25,.25)}
+.topnav{box-shadow:0 10px 30px -18px rgba(0,0,0,.5)}
+.topnav .tabs a.active{background:linear-gradient(180deg,var(--acc-soft),transparent);box-shadow:inset 0 0 0 1px rgba(16,185,129,.35),0 0 18px -6px rgba(16,185,129,.6)}
+/* card glow border on hover */
+.spot{position:relative;isolation:isolate}
+.spot::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:2;opacity:0;transition:opacity .3s;
+  background:radial-gradient(280px circle at var(--mx,50%) var(--my,50%),var(--spot),transparent 65%)}
+.spot:hover::after{opacity:1}
+.spot:hover{border-color:rgba(16,185,129,.38)!important}
+/* avatar animated ring */
+.avatar{border:0;padding:0;background:conic-gradient(from var(--ang),var(--acc),var(--blue),transparent 55%,var(--acc));animation:spin 6s linear infinite}
+.avatar::after{content:"";position:absolute;inset:3px;border-radius:25px;background:linear-gradient(145deg,var(--av-a),var(--av-b));z-index:0}
+.avatar span{position:relative;z-index:1}
+.avatar img{inset:3px;width:calc(100% - 6px);height:calc(100% - 6px);border-radius:25px;z-index:2}
+@keyframes spin{to{--ang:360deg}}
+/* hero */
+.hero h2 em{background-size:200% auto;background-image:linear-gradient(90deg,var(--acc-2),var(--blue),var(--acc-2));animation:shine 6s linear infinite}
+@keyframes shine{to{background-position:200% center}}
+.typed{color:var(--acc-2)}
+.prompt .arrow{color:var(--dim);margin:0 6px}
+.stat b{background:linear-gradient(180deg,var(--text),var(--muted));-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat{position:relative;overflow:hidden}
+.stat::before{content:"";position:absolute;left:0;top:0;height:2px;width:100%;background:linear-gradient(90deg,var(--acc),transparent)}
+/* code snippet */
+.snip{margin-top:24px;border:1px solid var(--line);border-radius:12px;background:var(--glass-2);overflow:hidden}
+.snip-h{display:flex;align-items:center;gap:8px;padding:9px 14px;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:11.5px;color:var(--dim)}
+.snip-h i{width:9px;height:9px;border-radius:50%;background:#ff5f57}.snip-h i:nth-child(2){background:#febc2e}.snip-h i:nth-child(3){background:#28c840}
+.snip-h span{margin-left:8px}.snip-h em{margin-left:auto;font-style:normal}
+.snip pre{margin:0;padding:14px 18px;font-family:var(--mono);font-size:13px;line-height:1.75;overflow-x:auto;color:var(--text)}
+.k{color:var(--tok-k)}.s{color:var(--tok-s)}.p{color:var(--tok-p)}.n{color:var(--tok-n)}.c{color:var(--tok-c)}
+/* project image overlay */
+.shot::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(8,9,11,.55));pointer-events:none}
+html[data-mode=light] .shot::after{background:linear-gradient(180deg,transparent 60%,rgba(255,255,255,.35))}
+.chip{transition:.2s}.proj:hover .chip{border-color:var(--line-2)}
+.sec-label{display:none}
+.kicker::before{content:"❯ ";color:var(--acc)}
+@media (prefers-reduced-motion:reduce){.avatar,.hero h2 em{animation:none}}
+
+/* brand icons */
+.soc{width:40px;height:40px;font-size:17px}
+.soc svg.svg-inline--fa,.soc i{width:17px;height:17px;fill:currentColor;stroke:none}
+.cta-list .ic svg.svg-inline--fa{width:16px;height:16px;fill:currentColor;stroke:none}
+.soc .zl{font-family:"Be Vietnam Pro",sans-serif;font-size:10.5px;font-weight:800;letter-spacing:-.02em}
+.b-gh{--brand:#24292f}.b-li{--brand:#0a66c2}.b-fb{--brand:#1877f2}.b-kg{--brand:#20beff}.b-zl{--brand:#0068ff}
+.b-ig{--brand:#e1306c}.b-tt{--brand:#000}
+.soc{background:var(--brand)!important;border-color:transparent!important;color:#fff!important;border-radius:11px;box-shadow:0 6px 16px -8px var(--brand)}
+.soc:hover{transform:translateY(-3px) scale(1.06);box-shadow:0 10px 22px -8px var(--brand);filter:brightness(1.08)}
+.b-ig{background:radial-gradient(circle at 30% 107%,#fdf497 0%,#fd5949 45%,#d6249f 60%,#285aeb 90%)!important}
+html:not([data-mode=light]) .b-gh{--brand:#f0f3f6;color:#111!important}
+.b-tt{box-shadow:inset 0 0 0 1px rgba(255,255,255,.18),0 6px 16px -8px #25f4ee!important}
+.soc i,.soc svg.svg-inline--fa{width:19px!important;height:19px!important}
+.cta-list .ic:has(svg.svg-inline--fa){color:#fff}
+.cta-list a[href*="github"] .ic{background:#24292f;border-color:transparent}
+html:not([data-mode=light]) .cta-list a[href*="github"] .ic{background:#f0f3f6;color:#111}
+.cta-list a[href*="linkedin"] .ic{background:#0a66c2;border-color:transparent}
+.cta-list a[href*="facebook"] .ic{background:#1877f2;border-color:transparent}
+
+/* FlowMate founder */
+.founder{display:flex;align-items:center;justify-content:center;gap:8px;margin:10px auto 0;width:max-content;padding:6px 12px;border-radius:999px;border:1px solid rgba(245,176,65,.4);background:var(--amber-soft);font-size:12.5px;transition:.2s}
+.founder span{color:var(--amber);font-weight:600}
+.founder b{color:var(--text);font-weight:700}
+.founder em{font-style:normal;color:var(--amber)}
+.founder:hover{border-color:var(--amber);transform:translateY(-1px)}
+.fm-banner{display:grid;grid-template-columns:52px 1fr auto;gap:16px;align-items:center;margin-top:22px;padding:16px 18px;border-radius:14px;border:1px solid rgba(245,176,65,.35);background:linear-gradient(120deg,var(--amber-soft),transparent 70%),var(--glass-2);position:relative;overflow:hidden;transition:.25s}
+.fm-banner::before{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.06) 50%,transparent 70%);background-size:250% 100%;animation:sweep 4.5s ease-in-out infinite}
+@keyframes sweep{0%{background-position:150% 0}60%,100%{background-position:-50% 0}}
+.fm-banner:hover{border-color:var(--amber);transform:translateY(-2px)}
+.fm-logo{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;font-weight:800;font-size:24px;color:#1a1204;background:linear-gradient(135deg,#f5b041,#f97316)}
+.fm-txt{display:grid;gap:1px;min-width:0}
+.fm-txt small{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;color:var(--amber)}
+.fm-txt b{font-size:18px;font-weight:800}
+.fm-txt span{font-size:13.5px;color:var(--muted)}
+.fm-go{font-family:var(--mono);font-size:12.5px;font-weight:600;color:var(--amber);padding:8px 12px;border-radius:9px;border:1px solid rgba(245,176,65,.35);white-space:nowrap}
+.shot .badge{z-index:3}
+.org-link{color:var(--acc-2)}.org-link:hover{text-decoration:underline}
+.soc .zl{font-family:"Be Vietnam Pro",sans-serif;font-size:10.5px;font-weight:800;letter-spacing:-.02em}
+@media (max-width:600px){.fm-banner{grid-template-columns:44px 1fr}.fm-logo{width:44px;height:44px;font-size:20px}.fm-go{grid-column:1/-1;text-align:center}}
+@media (prefers-reduced-motion:reduce){.fm-banner::before{animation:none}}
+.b-tt svg{filter:drop-shadow(-1.5px -1px 0 #25f4ee) drop-shadow(1.5px 1px 0 #fe2c55)}
+.cta-list .ig-ic{background:radial-gradient(circle at 30% 107%,#fdf497 0%,#fd5949 45%,#d6249f 60%,#285aeb 90%);border-color:transparent;color:#fff}
+.cta-list .tt-ic{background:#010101;border-color:#2f2f2f;color:#fff}
+.cta-list .tt-ic svg{filter:drop-shadow(-1px -1px 0 #25f4ee) drop-shadow(1px 1px 0 #fe2c55)}
+.socials{gap:6px;flex-wrap:nowrap}
+.soc{width:36px!important;height:36px!important;flex:none}
+.soc i,.soc svg.svg-inline--fa{width:17px!important;height:17px!important}
+
+/* identity chips */
+.idchips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.idchips span{display:inline-flex;align-items:center;gap:7px;padding:6px 12px 6px 10px;border-radius:999px;border:1px solid var(--line-2);background:var(--glass-2);font-size:12.5px;transition:.2s}
+.idchips span:hover{border-color:var(--acc);transform:translateY(-1px)}
+.idchips svg{width:15px;height:15px;fill:none;stroke:var(--acc-2);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.idchips b{font-weight:500;color:var(--text-2)}
+.idchips span:nth-child(3) svg{stroke:var(--amber)}
+.idchips span:nth-child(4) svg,.idchips span:nth-child(5) svg{stroke:var(--blue)}
+.hero h2{font-size:clamp(24px,2.7vw,34px);line-height:1.28;text-wrap:balance}
+.hero p.lead+p.lead{margin-top:12px}
+
+/* FlowMate brand (tím #9a4fc1 · lavender · hồng) */
+:root{--fm:#9a4fc1;--fm-2:#c3a6ec;--fm-pink:#eacce2;--fm-soft:rgba(154,79,193,.14);--fm-deep:#1d1029}
+html[data-mode=light]{--fm-2:#8a45b3;--fm-soft:rgba(154,79,193,.09)}
+.founder{border-color:rgba(154,79,193,.5)!important;background:var(--fm-soft)!important;padding:5px 12px 5px 6px!important}
+.founder img{width:22px;height:22px;border-radius:6px;background:var(--fm-deep);padding:2px}
+.founder span,.founder em{color:var(--fm-2)!important}
+.founder:hover{border-color:var(--fm)!important}
+.fm-banner{border-color:rgba(154,79,193,.45)!important;background:linear-gradient(120deg,rgba(154,79,193,.18),rgba(234,204,226,.06) 60%,transparent),var(--glass-2)!important}
+.fm-banner:hover{border-color:var(--fm)!important;box-shadow:0 14px 40px -20px rgba(154,79,193,.6)}
+.fm-logo{background:radial-gradient(circle at 30% 20%,#3a1f52,var(--fm-deep))!important;box-shadow:inset 0 0 0 1px rgba(209,196,241,.18)}
+.fm-logo img{width:40px;height:40px}
+.fm-txt small{color:var(--fm-2)!important}
+.fm-txt b{background:linear-gradient(90deg,#b98ae0,#d1c4f1,#eacce2);-webkit-background-clip:text;background-clip:text;color:transparent}
+html[data-mode=light] .fm-txt b{background:linear-gradient(90deg,#7b3aa6,#9a4fc1,#c06aa8);-webkit-background-clip:text;background-clip:text}
+.fm-go{color:var(--fm-2)!important;border-color:rgba(154,79,193,.45)!important}
+.fm-go:hover{background:var(--fm);color:#fff!important}
+.art-fm{background:radial-gradient(circle at 30% 30%,rgba(154,79,193,.35),transparent 55%),radial-gradient(circle at 80% 80%,rgba(234,204,226,.18),transparent 50%),var(--fm-deep)}
+.art-fm .glyph{background:linear-gradient(90deg,#b98ae0,#d1c4f1,#eacce2);-webkit-background-clip:text;background-clip:text;color:transparent;font-size:36px}
+.art-fm div div:last-child{color:rgba(209,196,241,.6)}
+.shot img.fm-art-logo{width:92px;height:92px;object-fit:contain;transform:none!important;margin:0 auto 8px;filter:drop-shadow(0 10px 24px rgba(154,79,193,.5))}
+
+.fm-logo{padding:0;overflow:hidden;background:#fff!important}
+.fm-logo img{width:100%!important;height:100%!important;object-fit:cover}
+.founder img{background:#fff!important;padding:0!important;object-fit:cover}
+.proj.feat .shot:has(img[src*="flowmate-cover"]){aspect-ratio:1368/521}
+.shot:has(img[src*="flowmate-cover"])::after{display:none}
+.stage{padding:18px 18px 20px}.stage h4{margin:14px 0 0}
+.svc>div{padding:22px}
+.svc h4{font-size:16px;font-weight:700}
+.svc p{font-size:14px;line-height:1.6;margin-top:6px}
+.svc>div.svc-c.startup{border-color:rgba(154,79,193,.45);background:linear-gradient(135deg,rgba(154,79,193,.16),transparent 70%),var(--panel-2)}
+.svc>div.startup .ic{color:#c3a6ec;border-color:rgba(154,79,193,.45);background:rgba(154,79,193,.15)}
+.svc>div.wide{grid-column:1/-1}
+.seg button{display:inline-flex;align-items:center;gap:6px}
+.seg .flag{width:18px;height:12px;border-radius:2px;flex:none;box-shadow:0 0 0 1px rgba(0,0,0,.18)}
+@media (max-width:720px){.seg button{gap:4px}.seg .flag{width:16px;height:11px}}
+.proj.feat .shot:has(img[src*="vietrag-cover"]){aspect-ratio:1680/720}
+.art-ic{width:64px;height:64px;fill:none;stroke:var(--acc-2);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;margin:0 auto 10px;display:block;filter:drop-shadow(0 8px 20px rgba(16,185,129,.35))}
+.art-grad-2 .art-ic{stroke:var(--amber);filter:drop-shadow(0 8px 20px rgba(245,176,65,.35))}
+.art-grad-3 .art-ic{stroke:var(--blue);filter:drop-shadow(0 8px 20px rgba(96,165,250,.35))}
+.art-cap{font-family:var(--mono);font-size:12px;letter-spacing:.12em;color:var(--dim)}
+
+/* hàng 4 dự án nhỏ */
+.row4{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.row4:not(:has(.proj:not(.hide))){display:none}
+.proj.sm .shot{aspect-ratio:4/3}
+.proj.sm .art-ic{width:46px;height:46px;margin-bottom:6px}
+.proj.sm .art-cap{font-size:10.5px}
+.proj.sm .pbody{padding:14px 14px 16px}
+.proj.sm .pmeta{font-size:10.5px}
+.proj.sm h4{font-size:15px;margin:6px 0 4px}
+.proj.sm .role{font-size:11.5px}
+.proj.sm p{font-size:13px;line-height:1.55}
+.proj.sm .chips{padding-top:10px}
+.proj.sm .chip{font-size:10.5px;padding:2px 7px}
+.proj.feat .shot:has(img[src*="kpi-cover"]){aspect-ratio:1680/720}
+@media (max-width:1100px){.row4{gap:10px}.row4 .proj .shot{height:130px!important}.row4 .pbody{padding:12px 12px 14px!important}.row4 .pbody h4{font-size:13.5px!important}.row4 .pmeta{font-size:9.5px!important;flex-wrap:wrap;gap:2px 6px}.row4 .art-cap{display:none}}
+@media (max-width:560px){.row4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* thành tích có ảnh */
+.a-item.has-photo{display:flex;flex-direction:column;padding:0;overflow:hidden}
+.a-photo{width:100%;aspect-ratio:3/2;object-fit:cover;display:block;border-bottom:1px solid var(--line);transition:transform .5s}
+.a-item.has-photo:hover .a-photo{transform:scale(1.03)}
+.a-body{display:grid;grid-template-columns:44px 1fr;gap:14px;padding:16px}
+.a-item.has-photo:first-child{grid-column:1/-1}
+.a-item.has-photo:first-child .a-photo{aspect-ratio:21/9;object-position:center 40%}
+.hl-date{font-weight:800;color:var(--amber);background:var(--amber-soft);border:1px solid rgba(245,176,65,.45);padding:1px 8px;border-radius:6px;white-space:nowrap}
+.fm-txt b.fm-award,.fm-award{display:inline-block;-webkit-text-fill-color:currentColor;background-clip:border-box;-webkit-background-clip:border-box;font-weight:700;font-size:12px;color:#c3a6ec;background:rgba(154,79,193,.16);border:1px solid rgba(154,79,193,.45);padding:2px 9px;border-radius:999px;margin-left:4px;white-space:nowrap}
+html[data-mode=light] .fm-award{color:#7b3aa6}
+.a-item.wide{grid-column:1/-1}
+.a-item.wide .a-photo{aspect-ratio:1368/521}
+.a-list{list-style:none;margin-top:8px;display:grid;gap:6px}
+.a-list li{display:flex;justify-content:space-between;gap:10px;font-size:13.5px;padding:7px 10px;border-radius:8px;background:var(--bg);border:1px solid var(--line)}
+.a-list b{font-weight:500;color:var(--text-2)}
+.a-list span{font-family:var(--mono);font-size:11.5px;color:var(--dim);flex:none}
+
+.offer{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.of{background:var(--panel-2);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column}
+.of .ic{width:42px;height:42px;border-radius:12px;margin-bottom:12px}
+.of h4{font-size:16px;font-weight:700}
+.of p{font-size:13.5px;color:var(--muted);margin-top:6px;line-height:1.6}
+.of .chips{margin-top:auto;padding-top:14px}
+.partners{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.pt{background:var(--panel-2);border:1px solid var(--line);border-radius:12px;padding:14px 12px;text-align:center;display:flex;flex-direction:column;justify-content:center;gap:4px;min-height:78px;transition:.2s}
+.pt:hover{border-color:var(--acc)}
+.pt b{font-size:14px;font-weight:700;line-height:1.3}
+.pt span{font-family:var(--mono);font-size:10.5px;color:var(--dim);letter-spacing:.06em;text-transform:uppercase}
+@media (max-width:1100px){.partners{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:720px){.offer{grid-template-columns:minmax(0,1fr)}.partners{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.of{flex-direction:row;align-items:center;gap:14px}.of .ic{margin-bottom:0;flex:none}
+.pt img{max-width:80%;height:42px;object-fit:contain;margin:0 auto 4px}
+.pt:has(img) b{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.pt{position:relative}
+.pt img{background:#fff;border-radius:8px;padding:6px 8px;height:52px;max-width:90%}
+.pt{min-height:84px}.pt img{margin:0 auto}
+.partners{grid-template-columns:repeat(6,minmax(0,1fr))}
+@media (max-width:720px){.partners{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.pt img[src*="fpt.png"]{height:64px}
+.algo-wm{font-size:20px!important;font-weight:800;letter-spacing:-.02em;color:var(--text)}.algo-wm span{display:block;font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--acc-2)}
+.pt img[src*="algo.png"]{height:72px}
+.a-item.wide .a-photo.vnv{aspect-ratio:1388/800}
+.a-link{display:inline-flex;align-items:center;gap:4px;margin-top:8px;margin-left:8px;font-size:12.5px;font-weight:600;color:var(--acc-2)}.a-link:hover{text-decoration:underline}
+.skills2{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--panel-2)}
+.sr{display:grid;grid-template-columns:220px minmax(0,1fr);gap:20px;padding:14px 20px;border-top:1px solid var(--line);align-items:baseline}
+.sr:first-child{border-top:0}
+.sr b{font-size:14.5px;font-weight:600;color:var(--text)}
+.sr span{font-size:14.5px;color:var(--text-2);line-height:1.6}
+@media (max-width:720px){.sr{grid-template-columns:minmax(0,1fr);gap:4px}}
+.plinks a.live{color:var(--acc-2);font-weight:600}.plinks a.live:hover{text-decoration:underline;color:var(--acc-2)}
+.pt img.pt-dark{background:#000;padding:3px 6px}
+/* portrait avatar */
+.avatar{width:200px;height:215px;border-radius:22px;margin:14px auto 16px}
+.avatar::after{border-radius:19px}
+.avatar img{border-radius:19px;object-fit:cover;object-position:center}
+@media (max-width:720px){.avatar{width:180px;height:194px}}
+
+
+</style>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/js/brands.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/js/fontawesome.min.js"></script>
+</head>
+<body>
+<script>(function(){var h=document.documentElement;h.classList.add('js');var m='dark';try{m=localStorage.getItem('pqh-mode')||m}catch(e){}h.setAttribute('data-mode',m)})()</script>
+
+<canvas id="bg" aria-hidden="true"></canvas>
+<div class="shell">
+
+<!-- ================= SIDEBAR ================= -->
+<aside class="rv">
+  <div class="side-grid">
+    <div>
+      <div class="avatar">
+        <span>PQH</span>
+        <!-- Ảnh đại diện: đặt file avatar.jpg cùng thư mục với index.html -->
+        <img src="avatar.jpg" alt="Huy Phạm" onerror="this.remove()">
+      </div>
+      <div class="who">
+        <h1>Huy Phạm</h1>
+        <div class="alias">@tonypham-hp · Tony</div>
+        <div class="role-pill"><span class="dot"></span>AI Engineer · Business Analyst</div>
+        <a class="founder" href="https://flowmate.vn" target="_blank" rel="noopener"><img src="images/flowmate-logo.jpg" alt=""><span>Founder</span><b>FlowMate.vn</b><em>↗</em></a>
+      </div>
+      <div class="sep"></div>
+      <ul class="contacts">
+        <li><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></div>
+          <div><small data-i="lbl_email">Email</small><a class="js-mail" href="mailto:quanghuybk25@gmail.com">quanghuybk25@gmail.com</a></div></li>
+        <li><div class="ic"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg></div>
+          <div><small data-i="lbl_phone">Điện thoại</small><a href="tel:0325492361">0325 492 361</a></div></li>
+        <li><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18"/></svg></div>
+          <div><small data-i="lbl_dob">Ngày sinh</small><p>25/02/2005</p></div></li>
+      </ul>
+    </div>
+    <div>
+      <div class="sep mid"></div>
+      <div class="socials">
+        <a class="soc b-gh" href="https://github.com/tonypham-hp" target="_blank" rel="noopener" title="GitHub" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+        <a class="soc b-li" href="https://www.linkedin.com/in/tonyphamhp/" target="_blank" rel="noopener" title="LinkedIn" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+        <a class="soc b-fb" href="https://www.facebook.com/tonypham2502" target="_blank" rel="noopener" title="Facebook" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+        <a class="soc b-ig" href="https://www.instagram.com/tonypham_hp" target="_blank" rel="noopener" title="Instagram" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+        <!-- TIKTOK: thay USERNAME rồi xoá chữ "hide" -->
+        <a class="soc b-tt" href="https://www.tiktok.com/@tonypham_hp" target="_blank" rel="noopener" title="TikTok" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+        <a class="soc b-zl" href="https://zalo.me/0325492361" target="_blank" rel="noopener" title="Zalo" aria-label="Zalo"><b class="zl">Zalo</b></a>
+      </div>
+    </div>
+  </div>
+</aside>
+
+<!-- ================= MAIN ================= -->
+<main>
+  <nav class="topnav" aria-label="Điều hướng">
+    <div class="tabs">
+    <a data-i="nav_about" href="#about" class="active">Giới thiệu</a>
+    <a data-i="nav_resume" href="#resume">Kinh nghiệm</a>
+    <a data-i="nav_proj" href="#projects">Dự án</a>
+    <a data-i="nav_ach" href="#achievements">Thành tích</a>
+    <a data-i="nav_contact" href="#contact">Liên hệ</a>
+    </div>
+    <div class="ctrl">
+      <div class="seg" role="group" aria-label="Ngôn ngữ / Language">
+        <button data-lang="vi" class="on" title="Tiếng Việt"><svg class="flag" viewBox="0 0 30 20"><rect width="30" height="20" fill="#da251d"/><polygon fill="#ff0" points="15,4 16.76,9.43 22.47,9.43 17.85,12.79 19.62,18.22 15,14.86 10.38,18.22 12.15,12.79 7.53,9.43 13.24,9.43"/></svg>VI</button><button data-lang="en" title="English"><svg class="flag" viewBox="0 0 60 30"><clipPath id="fgb-s"><path d="M0,0 v30 h60 v-30 z"/></clipPath><clipPath id="fgb-t"><path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z"/></clipPath><g clip-path="url(#fgb-s)"><path d="M0,0 v30 h60 v-30 z" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#fgb-t)" stroke="#C8102E" stroke-width="4"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></g></svg>EN</button><button data-lang="ja" title="日本語"><svg class="flag" viewBox="0 0 30 20"><rect width="30" height="20" fill="#fff"/><circle cx="15" cy="10" r="6" fill="#bc002d"/></svg>JA</button>
+      </div>
+      <button class="mode" id="mode" aria-label="Sáng / Tối" title="Sáng / Tối">
+        <svg class="moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 019.5 4a8 8 0 1010.5 10.5z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ===== ABOUT ===== -->
+  <section id="about" class="card hero tab">
+    <div class="prompt">~/tonypham-hp $ <b>whoami</b><span class="arrow">→</span><span class="typed"></span><span class="cursor"></span></div>
+    <h2 data-i="hero_h">Dân IT, thích kinh tế và thể thao. Mình dùng <em>AI và tư duy sản phẩm</em> để giải bài toán cho doanh nghiệp.</h2>
+    <p class="lead" data-i="hero_p">Tôi là sinh viên năm cuối ngành Trí tuệ nhân tạo tại Đại học FPT Hà Nội, đam mê công nghệ, kinh tế và khởi nghiệp. Hiện tôi đảm nhận vai trò AI Engineer kiêm Business Analyst trong lĩnh vực Fintech, đồng thời là Founder của FlowMate.vn, nền tảng AI hỗ trợ marketing cho doanh nghiệp nhỏ. Song song với phần mềm, tôi có niềm đam mê lâu năm với IoT, robot và phần cứng, cùng nhiều sản phẩm đã ứng dụng thực tế. Tôi mong muốn kết hợp AI, dữ liệu và tư duy sản phẩm để giúp doanh nghiệp vận hành hiệu quả và ra quyết định chính xác hơn.</p>
+    <p class="lead" data-i="hero_p2">Bên cạnh nền tảng kỹ thuật, tôi liên tục trau dồi tư duy phân tích, kỹ năng quản trị và khả năng dẫn dắt. Tôi đã và đang giữ vai trò leader trong các đội nhóm mình tham gia, từ các dự án, cuộc thi hackathon đến câu lạc bộ và hoạt động tình nguyện. Ngoài công việc, tôi là huấn luyện viên Taekwondo và chơi nhiều môn thể thao. Mục tiêu của tôi là không ngừng nâng cao chuyên môn, tạo ra giá trị thiết thực cho doanh nghiệp và xã hội thông qua công nghệ và đổi mới.</p>
+    <a class="fm-banner" href="https://flowmate.vn" target="_blank" rel="noopener">
+      <span class="fm-logo"><img src="images/flowmate-logo.jpg" alt="FlowMate logo"></span>
+      <span class="fm-txt"><small>FOUNDER</small><b>FlowMate.vn</b><span data-i="fm_ban">Nền tảng AI tự động hoá marketing đa kênh cho shop thời trang Việt Nam.</span></span>
+      <span class="fm-go">flowmate.vn ↗</span>
+    </a>
+    <div class="stats">
+      <div class="stat"><b>3.4<small style="font-size:13px;color:var(--muted)">/4</small></b><span data-i="st1">GPA · học bổng 50%</span></div>
+      <div class="stat"><b>10+</b><span data-i="st2">dự án AI, IoT, Fintech</span></div>
+      <div class="stat"><b>3×</b><span data-i="st3">Team Leader hackathon</span></div>
+      <div class="stat"><b>72+</b><span data-i="st4">chứng chỉ Coursera, Udemy</span></div>
+    </div>
+
+    <h3 class="blk"><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 17l6-6 4 4 6-8"/><path d="M14 7h6v6"/></svg></span><span data-i="h_traj">Hành trình nghề nghiệp</span></h3>
+    <div class="traj">
+      <div class="stage">
+        <span class="tag">PAST</span>
+        <h4>AI Engineer &amp; IoT Embedded</h4>
+      </div>
+      <div class="stage now">
+        <span class="tag">PRESENT</span>
+        <h4>AI Eng + BA · Fintech</h4>
+      </div>
+      <div class="stage next">
+        <span class="tag">FUTURE</span>
+        <h4>Product Manager · Product Strategist</h4>
+      </div>
+    </div>
+
+    <h3 class="blk"><span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span><span data-i="h_svc">Tôi đang làm gì</span></h3>
+    <div class="svc">
+      <div class="svc-c"><span class="ic"><svg viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="3"/><path d="M9 9h6v6H9zM9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></svg></span>
+        <div><h4 data-i="s1t">AI / ML Engineering</h4><p data-i="s1p">RAG (BM25 + FAISS), LLM, Computer Vision (YOLOv8, OpenCV), Deep Learning (PyTorch, TensorFlow).</p></div></div>
+      <div class="svc-c"><span class="ic"><svg viewBox="0 0 24 24"><path d="M9 4h6l1 3H8l1-3z"/><rect x="5" y="7" width="14" height="14" rx="2"/><path d="M9 12h6M9 16h4"/></svg></span>
+        <div><h4 data-i="s2t">Business Analysis</h4><p data-i="s2p">Lấy yêu cầu, user flow, wireframe, đặc tả chức năng. Biến nghiệp vụ thành sản phẩm thực tế.</p></div></div>
+      <div class="svc-c"><span class="ic"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/><path d="M15 8h4v4"/></svg></span>
+        <div><h4 data-i="s3t">Fintech &amp; Dữ liệu</h4><p data-i="s3p">Nghiệp vụ chứng khoán HOSE, lệnh thuật toán, phân tích doanh nghiệp, KPI dashboard.</p></div></div>
+      <div class="svc-c startup"><span class="ic"><svg viewBox="0 0 24 24"><path d="M5 15c-1.5 1.5-2 5-2 5s3.5-.5 5-2"/><path d="M9 15l-3-3c1-3 3.5-6.5 9-8 0 0 1.5 6-7.5 11.5z"/><circle cx="15" cy="9" r="1.5"/><path d="M9 12H5l2-3h4M12 15v4l3-2v-4"/></svg></span>
+        <div><h4 data-i="s4t">IoT &amp; Khởi nghiệp công nghệ</h4><p data-i="s4p">Sáng lập FlowMate.vn và dẫn dắt đội phát triển giải pháp phần cứng cho doanh nghiệp, quản lý sản phẩm từ ý tưởng đến thị trường.</p></div></div>
+    </div>
+  
+  </section>
+
+  <!-- ===== RESUME ===== -->
+  <section id="resume" class="card tab">
+    <div class="kicker">// 02 resume</div>
+    <h2 data-i="res_h">Kinh nghiệm</h2>
+    <p data-i="res_sub" class="sub">Quá trình làm việc, học tập và kỹ năng.</p>
+
+    <div class="tl">
+      <div class="tl-item on">
+        <div class="tl-head"><div><h4>Business Analyst · Fintech</h4><div data-i="org_algo" class="org">Algo Platform · Công ty CP Thuật toán Đầu tư Algo</div></div><span class="when">07/2026 — nay</span></div>
+        <ul>
+          <li data-i="al1">Phân tích nghiệp vụ chứng khoán, thu thập yêu cầu và đặc tả chức năng cho sản phẩm Fintech.</li>
+          <li data-i="al2">Thiết kế MVP cho ALGO Analytics Hub, OMS Algo (lệnh thuật toán trên HOSE) và ALGO P2P.</li>
+          <li data-i="al3">Kiểm thử UAT, theo dõi và phân tích doanh nghiệp niêm yết.</li>
+        </ul>
+        <div class="chips"><span class="chip">Business Analysis</span><span class="chip">Requirements</span><span class="chip">User Flow</span><span class="chip">Wireframe</span><span class="chip">Prototype</span><span class="chip">UAT</span></div>
+      </div>
+      <div class="tl-item on">
+        <div class="tl-head"><div><h4>Founder · Product Lead</h4><div class="org"><a class="org-link" href="https://flowmate.vn" target="_blank" rel="noopener">FlowMate.vn ↗</a></div></div><span class="when">05/2026 — nay</span></div>
+        <ul>
+          <li data-i="fm1">Xây dựng nền tảng AI tự động hoá marketing đa kênh cho shop nhỏ.</li>
+          <li data-i="fm4">Top 10 dự án khởi nghiệp Đại học FPT Hà Nội kỳ Summer 2026, được nhà trường rót vốn.</li>
+          <li data-i="fm2">Phân tích nhu cầu người dùng, thiết kế quy trình chiến dịch và hệ thống KPI.</li>
+          <li data-i="fm3">Điều phối và vận hành đội ngũ 12 thành viên (Dev, AI, Marketing).</li>
+        </ul>
+      </div>
+      <div class="tl-item">
+        <div class="tl-head"><div><h4>AI Engineer Intern · MA Department</h4><div class="org">DENSO Manufacturing Vietnam (DMVN)</div></div><span class="when">12/2025 — 04/2026</span></div>
+        <ul>
+          <li data-i="dn1">Lấy yêu cầu từ phòng ban, xây chatbot AI hỗ trợ bảo trì.</li>
+          <li data-i="dn2">Phân tích dữ liệu vận hành kho, đề xuất chỉ số và dựng KPI dashboard hỗ trợ ra quyết định.</li>
+          <li data-i="dn4">Xây dựng hệ thống kết nối dữ liệu PLC → server → web, giám sát máy móc theo thời gian thực.</li>
+          <li data-i="dn3">Hoàn thành 3 dự án trong kỳ thực tập.</li>
+        </ul>
+        <div class="chips"><span class="chip">Python</span><span class="chip">Pandas</span><span class="chip">Streamlit</span><span class="chip">Plotly</span><span class="chip">HeidiSQL</span><span class="chip">PLC</span></div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-head"><div><h4 data-i="tkd_h">Huấn luyện viên Taekwondo</h4><div class="org" data-i="tkd_o">CLB Taekwondo Đông A · Nam Định</div></div></div>
+        <ul>
+          <li data-i="tkd1">Trực tiếp huấn luyện võ sinh tại câu lạc bộ.</li>
+          <li data-i="tkd2">Vận động viên Taekwondo tỉnh Nam Định năm 2020; đạt đẳng của Liên đoàn Taekwondo Việt Nam năm 2023.</li>
+        </ul>
+      </div>
+      <div class="tl-item">
+        <div class="tl-head"><div><h4 data-i="clb_h">Chủ nhiệm CLB</h4><div data-i="clb_o" class="org">CLB Thiên Trường · Hội sinh viên Nam Định tại Hà Nội</div></div><span class="when">09/2023 — 04/2025</span></div>
+        <ul><li data-i="clb1">Dẫn dắt cộng đồng sinh viên, tổ chức các hoạt động tình nguyện, văn hoá và thể thao.</li></ul>
+      </div>
+    </div>
+
+    <h3 class="blk"><span class="ic"><svg viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5L2 9z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/></svg></span><span data-i="h_edu">Học vấn</span></h3>
+    <div class="tl">
+      <div class="tl-item on">
+        <div class="tl-head"><div><h4 data-i="edu_h">Cử nhân Trí tuệ nhân tạo</h4><div data-i="edu_o" class="org">Đại học FPT · Hà Nội</div></div><span class="when">09/2023 — nay</span></div>
+        <ul>
+          <li data-i="edu1">GPA <b>3.4/4</b>, học bổng tài năng 50% học phí toàn khoá.</li>
+          <li data-i="edu2">Sinh viên Xuất sắc kỳ Spring 2026, 5 kỳ đạt Sinh viên Giỏi.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 class="blk"><span class="ic"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 00-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 005.4-5.4l-2.5 2.5-2.4-.6-.6-2.4 2.5-2.5z"/></svg></span><span data-i="h_skill">Kỹ năng</span></h3>
+    <div class="skills2">
+      <div class="sr"><b data-i="sk1t">Business Analysis</b><span data-i="sk1v">Thu thập yêu cầu, user flow &amp; wireframe, đặc tả chức năng, UAT</span></div>
+      <div class="sr"><b data-i="sk2t">Product &amp; Quản lý</b><span data-i="sk2v">Product roadmap, Agile / Scrum, quản lý dự án, điều phối đội nhóm</span></div>
+      <div class="sr"><b data-i="sk3t">AI &amp; Dữ liệu</b><span data-i="sk3v">Python, PyTorch, LLM / RAG, Computer Vision, SQL, Pandas</span></div>
+      <div class="sr"><b data-i="sk4t">Phát triển phần mềm</b><span data-i="sk4v">TypeScript / React, Node.js, ASP.NET Core</span></div>
+      <div class="sr"><b data-i="sk5t">IoT &amp; Phần cứng</b><span data-i="sk5v">ESP32, Arduino, PLC</span></div>
+    </div>
+  
+  
+  </section>
+
+  <!-- ===== PROJECTS ===== -->
+  <section id="projects" class="card tab">
+    <div class="kicker">// 03 projects</div>
+    <h2 data-i="pj_h">Dự án</h2>
+    <p data-i="pj_sub" class="sub">Một số dự án tiêu biểu. Mã nguồn có trên GitHub.</p>
+
+    <div class="filters" data-filter="proj">
+      <button data-f="fintech">Fintech</button>
+      <button data-f="ai">AI / ML</button>
+      <button data-f="product">Product</button>
+      <button data-f="iot">IoT &amp; Data</button>
+    </div>
+
+    <div class="grid">
+
+      <article class="proj feat" data-c="product ai">
+        <div class="shot"><span class="badge">Founder</span><img src="images/flowmate-cover.jpg" alt="FlowMate — Nền tảng AI tự động hoá marketing" loading="lazy" style="object-position:center"></div>
+        <div class="pbody">
+          <div class="pmeta"><span class="cat">PRODUCT · SAAS</span><span>05/2026 — nay</span></div>
+          <h4 data-i="fm_t">FlowMate: nền tảng AI marketing cho shop nhỏ</h4>
+          <div class="role">Founder · Product Lead · <span class="fm-award">Top 10 khởi nghiệp FPTU · được rót vốn</span></div>
+          <p data-i="fm_p">Nền tảng giúp shop thời trang tự động hoá chiến dịch đa kênh: Brand Memory, AI Timeline Campaign, sinh nội dung và ảnh bằng AI, tự động đăng bài lên Facebook, Instagram, TikTok, kèm dashboard KPI.</p>
+          <div class="chips"><span class="chip">ASP.NET Core 8</span><span class="chip">CQRS</span><span class="chip">Graph API</span><span class="chip">Gemini</span><span class="chip">Product Design</span></div>
+          <div class="plinks"><a class="live" href="https://flowmate.vn" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 01-1 1H5a1 1 0 01-1-1V7a1 1 0 011-1h5"/></svg>flowmate.vn</a></div>
+        </div>
+      </article>
+
+      <article class="proj feat" data-c="ai fintech">
+        <div class="shot"><span class="badge">Hybrid RAG</span><img src="images/vietrag-cover.jpg" alt="VietRAG — chatbot pháp lý và tài chính" loading="lazy" style="object-position:center"></div>
+        <div class="pbody">
+          <div class="pmeta"><span class="cat">AI · RAG</span><span>08 — 11/2025</span></div>
+          <h4 data-i="rag_t">VietRAG: chatbot pháp lý và tài chính Việt Nam</h4>
+          <div class="role">AI Engineering · Data Pipeline</div>
+          <p data-i="rag_p">Hệ thống RAG lai kết hợp BM25 với FAISS embedding trên dữ liệu luật, CPI, OHLCV, RSI, ATR. Câu trả lời tiếng Việt có trích dẫn điều luật. Dùng adaptive top-k để giảm hallucination.</p>
+          <div class="chips"><span class="chip">LangChain</span><span class="chip">HuggingFace</span><span class="chip">FAISS</span><span class="chip">PyTorch</span></div>
+          <div class="plinks"><a href="https://github.com/tonypham-hp/VietRAG-_-Chatbot-financial" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg>Source</a></div>
+        </div>
+      </article>
+      <article class="proj feat" data-c="fintech">
+        <div class="shot"><span class="badge">v0.4 · demo</span><img src="images/oms-algo.jpg" alt="OMS Algo — Trung tâm lệnh" loading="lazy"></div>
+        <div class="pbody">
+          <div class="pmeta"><span class="cat">FINTECH · ALGO</span><span>2026</span></div>
+          <h4 data-i="oms_t">OMS Algo: hệ thống quản lý lệnh thuật toán cho HOSE</h4>
+          <div class="role">BA · Frontend</div>
+          <p data-i="oms_p">Hệ thống quản lý lệnh nâng cao cho khách hàng và dealer. Hỗ trợ các lệnh Stop, Stop Limit, Take Profit, Trailing Stop, OCO, Bracket, Iceberg, TWAP, VWAP, POV. Lệnh mẹ được chia thành lệnh con, theo dõi khớp, xử lý lỗi và đối soát. Bản demo có 12 màn hình, bàn làm việc dạng dock, 4 theme, bộ giả lập thị trường và kiểm thử bằng Vitest và Playwright.</p>
+          <div class="chips"><span class="chip">React 19</span><span class="chip">TypeScript</span><span class="chip">Tailwind 4</span><span class="chip">AG Grid</span><span class="chip">TanStack Query</span><span class="chip">MSW</span><span class="chip">Playwright</span></div>
+          <div class="plinks"><a href="https://github.com/tonypham-hp/OMS_Algo" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg>Source</a></div>
+        </div>
+      </article>
+
+      <article class="proj" data-c="fintech">
+        <div class="shot"><span class="badge">Demo</span><img src="images/algo-hub.jpg" alt="ALGO Analytics Hub" loading="lazy"></div>
+        <div class="pbody">
+          <div class="pmeta"><span class="cat">FINTECH · ALGO</span><span>2026</span></div>
+          <h4>ALGO Analytics Hub</h4>
+          <div class="role">BA · Dev</div>
+          <p data-i="hub_p">Gộp 42 chức năng đề xuất thành một MVP gồm 7 miền và 41 màn hình: tổng quan thị trường, DN 360, chatbot AI, watchlist, tìm kiếm toàn cục. Thư viện biểu đồ canvas tự viết.</p>
+          <div class="chips"><span class="chip">Vanilla JS</span><span class="chip">Canvas</span><span class="chip">Playwright</span><span class="chip">Vercel</span></div>
+          <div class="plinks"><a class="live" href="https://algo-hub-mvp.vercel.app/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 01-1 1H5a1 1 0 01-1-1V7a1 1 0 011-1h5"/></svg>Live demo</a><a href="https://github.com/tonypham-hp/ALGO_ANALYTICS_HUB_demomvp" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg>Source</a></div>
+        </div>
+      </article>
+
+      <article class="proj" data-c="fintech">
+        <div class="shot"><span class="badge">Demo</span><img src="images/algo-p2p.jpg" alt="ALGO P2P Sandbox" loading="lazy"></div>
+        <div class="pbody">
+          <div class="pmeta"><span class="cat">FINTECH · ALGO</span><span>2026</span></div>
+          <h4 data-i="p2p_t">ALGO P2P: sandbox vay và cho vay</h4>
+          <div class="role">BA · Prototype</div>
+          <p data-i="p2p_p">Bản thử nghiệm 4 luồng nghiệp vụ (A1–A4) cho nền tảng P2P: demo tĩnh, tìm hiểu thật, vốn ảo kèm lịch sử, UAT đầy đủ. Dùng để kiểm chứng hành trình người dùng trước khi phát triển.</p>
+          <div class="chips"><span class="chip">HTML/JS</span><span class="chip">User Flow</span><span class="chip">UAT</span></div>
+          <div class="plinks"><a class="live" href="https://demovaychovayalgop2p.vercel.app/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 01-1 1H5a1 1 0 01-1-1V7a1 1 0 011-1h5"/></svg>Live demo</a><a href="https://github.com/tonypham-hp/ALGO_P2P_demo_vay-chovay" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg>Source</a></div>
+        </div>
+      </article>
+      <article class="proj" data-c="fintech">
+        <div class="shot"><span class="badge">Demo</span><div class="art art-grad-3"><div style="text-align:center"><svg class="art-ic" viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/><path d="M10 8h4M10 11h4"/></svg><div class="art-cap">P2P · MOBILE</div></div></div></div>
+        <div class="pbody">
+          <div class="pmeta"><span class="cat">FINTECH · ALGO</span><span>2026</span></div>
+          <h4 data-i="pm_t">ALGO P2P Mobile App</h4>
+          <div class="role">BA · Prototype</div>
+          <p data-i="pm_p">Bản demo ứng dụng di động cho nền tảng vay và cho vay ngang hàng ALGO P2P, mô phỏng hành trình người dùng trên điện thoại.</p>
+          <div class="chips"><span class="chip">Mobile UI</span><span class="chip">User Flow</span><span class="chip">Vercel</span></div>
+          <div class="plinks"><a class="live" href="https://algo-p2p-mobile-app.vercel.app/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 01-1 1H5a1 1 0 01-1-1V7a1 1 0 011-1h5"/></svg>Live demo</a></div>
+        </div>
+      </article>
+      <article class="proj" data-c="fintech">
+        <div class="shot"><span class="badge">Demo</span><div class="art art-grad-1"><div style="text-align:center"><svg class="art-ic" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M7 13l3-3 2 2 4-4"/><path d="M8 21h8M12 17v4"/></svg><div class="art-cap">ADMIN · MONITORING</div></div></div></div>
+        <div class="pbody">
+          <div class="pmeta"><span class="cat">FINTECH · ALGO</span><span>2026</span></div>
+          <h4 data-i="am_t">ALGO Admin Monitoring</h4>
+          <div class="role">BA · Prototype</div>
+          <p data-i="am_p">Trung tâm giám sát 5 luồng dữ liệu realtime (RabbitMQ, Redis, Pub/Sub, Realtime DB, Datafeed DB) với 12 chỉ số, chu kỳ làm mới 60 giây và cảnh báo tự động theo ngưỡng.</p>
+          <div class="chips"><span class="chip">Monitoring</span><span class="chip">Alerting</span><span class="chip">Dashboard</span></div>
+          <div class="plinks"><a class="live" href="https://algo-admin-monitoring-web.vercel.app/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 01-1 1H5a1 1 0 01-1-1V7a1 1 0 011-1h5"/></svg>Live demo</a></div>
+        </div>
+      </article>
+
+      <article class="proj" data-c="ai">
+        <div class="shot"><img src="images/football-cover.jpg" alt="Football AI — nhận diện cầu thủ bằng YOLOv8" loading="lazy" style="object-position:center"></div>
+        <div class="pbody">
+          <div class="pmeta"><span class="cat">AI · COMPUTER VISION</span><span>2025</span></div>
+          <h4 data-i="fb_t">Football AI: phân tích trận đấu bằng YOLOv8</h4>
+          <div data-i="indep" class="role">Dự án độc lập</div>
+          <p data-i="fb_p">Nhận diện cầu thủ, trọng tài và bóng theo thời gian thực. Phân loại đội, tracking và chiếu vị trí lên bản đồ sân 2D để phân tích chiến thuật.</p>
+          <div class="chips"><span class="chip">YOLOv8</span><span class="chip">OpenCV</span><span class="chip">Roboflow</span><span class="chip">Kaggle T4×2</span></div>
+          <div class="plinks"><a href="https://github.com/tonypham-hp/Football-AI-" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg>Source</a><a class="live" href="https://universe.roboflow.com/tonyphamnp/football-players-detection-3zvbc-kerdk/model/2" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 01-1 1H5a1 1 0 01-1-1V7a1 1 0 011-1h5"/></svg>Model</a></div>
+        </div>
+      </article>
+
+      <article class="proj feat" data-c="iot">
+        <div class="shot"><span class="badge">ESP32-S3</span><img src="images/esp32-device.jpg" alt="Thiết bị ESP32 AirPrint" loading="lazy" style="object-position:center"></div>
+        <div class="pbody">
+          <div class="pmeta"><span class="cat">IOT · EMBEDDED</span><span>11/2026</span></div>
+          <h4>ESP32 USB → AirPrint / AirScan</h4>
+          <div class="role">Firmware · Web App</div>
+          <p data-i="esp_p">Biến máy in USB đời cũ thành máy in và máy quét không dây chỉ với một bo ESP32-S3. In từ iPhone, Mac, Android không cần driver, kèm web app để in, quét và ghép PDF.</p>
+          <div class="chips"><span class="chip">ESP32-S3</span><span class="chip">C / ESP-IDF</span><span class="chip">Svelte</span><span class="chip">IPP</span></div>
+          <div class="plinks"><a href="https://github.com/tonypham-hp/ESP32-usb-to-airprint" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg>Source</a></div>
+        </div>
+      </article>
+
+      <article class="proj feat" data-c="iot">
+        <div class="shot"><img src="images/kpi-cover.jpg" alt="Hệ thống KPI và PLC realtime" loading="lazy" style="object-position:center"></div>
+        <div class="pbody">
+          <div class="pmeta"><span class="cat">DATA · DENSO</span><span>01 — 04/2026</span></div>
+          <h4 data-i="kpi_t">Hệ thống phân tích dữ liệu và KPI dashboard</h4>
+          <div class="role">Data Analyst · Web Dev</div>
+          <p data-i="kpi_p">Thu thập và chuẩn hoá dữ liệu vận hành, định nghĩa logic KPI và dựng dashboard theo dõi gần thời gian thực. Có thêm dashboard đọc dữ liệu PLC realtime với ngưỡng cảnh báo cho từng máy.</p>
+          <div class="chips"><span class="chip">Python</span><span class="chip">Pandas</span><span class="chip">Streamlit</span><span class="chip">Plotly</span></div>
+          <div class="plinks"><a href="https://github.com/tonypham-hp/COST-DX---DataProduct" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg>Cost DX</a><a href="https://github.com/tonypham-hp/PLC_REALTIME" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg>PLC Realtime</a></div>
+        </div>
+      </article>
+      <div class="row4">
+      <article class="proj sm" data-c="iot">
+        <div class="shot"><div class="art art-grad-3"><div style="text-align:center"><svg class="art-ic" viewBox="0 0 24 24"><rect x="3" y="8" width="13" height="8" rx="2"/><path d="M16 11h3l2 3v2h-5"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/><path d="M7 8V5h5v3"/></svg><div class="art-cap">ROBOTICS · HACKATHON</div></div></div></div>
+        <div class="pbody">
+          <div class="pmeta"><span class="cat">ROBOTICS · HACKATHON</span><span>09 — 11/2025</span></div>
+          <h4 data-i="r1t">Robot vận chuyển tự hành (ACR)</h4>
+        </div>
+      </article>
+      <article class="proj sm" data-c="iot">
+        <div class="shot"><div class="art art-grad-2"><div style="text-align:center"><svg class="art-ic" viewBox="0 0 24 24"><path d="M12 3s5 4.5 5 9a5 5 0 01-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3 0-3 1-5.5 1-7.5z"/></svg><div class="art-cap">ROBOTICS · KHKT</div></div></div></div>
+        <div class="pbody">
+          <div class="pmeta"><span class="cat">ROBOTICS · KHKT</span><span>2023</span></div>
+          <h4 data-i="r2t">Robot chữa cháy</h4>
+        </div>
+      </article>
+      <article class="proj sm" data-c="iot">
+        <div class="shot"><div class="art art-grad-1"><div style="text-align:center"><svg class="art-ic" viewBox="0 0 24 24"><path d="M4 20h8M8 20v-4l4-6 5 2"/><circle cx="12" cy="10" r="1.6"/><circle cx="8" cy="16" r="1.6"/><path d="M17 12l2-3m-2 3l3 1"/></svg><div class="art-cap">ROBOTICS · KHKT</div></div></div></div>
+        <div class="pbody">
+          <div class="pmeta"><span class="cat">ROBOTICS · KHKT</span><span>2022</span></div>
+          <h4 data-i="r3t">Cánh tay robot</h4>
+        </div>
+      </article>
+      <article class="proj sm" data-c="iot">
+        <div class="shot"><div class="art art-grad-3"><div style="text-align:center"><svg class="art-ic" viewBox="0 0 24 24"><path d="M3 8h10a3 3 0 10-3-3M3 12h15a3 3 0 11-3 3M3 16h7"/></svg><div class="art-cap">IOT · KHKT</div></div></div></div>
+        <div class="pbody">
+          <div class="pmeta"><span class="cat">IOT · KHKT</span><span>2021</span></div>
+          <h4 data-i="r4t">Máy lọc không khí</h4>
+        </div>
+      </article>
+      </div>
+
+      <article class="proj" data-c="ai">
+        <div class="shot"><img src="images/zalobot-cover.jpg" alt="Bot Zalo trợ giảng tiếng Nhật" loading="lazy" style="object-position:center"></div>
+        <div class="pbody">
+          <div class="pmeta"><span class="cat">AI · CHATBOT</span><span>11/2026</span></div>
+          <h4 data-i="zl_t">Bot Zalo trợ giảng tiếng Nhật</h4>
+          <div data-i="indep" class="role">Dự án độc lập</div>
+          <p data-i="zl_p">Bot dùng Gemini giải thích Kanji, ngữ pháp JLPT N5–N1, dịch và sửa câu cho học viên. Bot chỉ trả lời khi được gọi, mô phỏng người thật và có cooldown để bảo vệ tài khoản.</p>
+          <div class="chips"><span class="chip">Node.js</span><span class="chip">TypeScript</span><span class="chip">Gemini 2.5 Flash</span></div>
+          <div class="plinks"><a href="https://github.com/tonypham-hp/bot_ZL" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg>Source</a></div>
+        </div>
+      </article>
+    </div>
+
+    <h3 class="blk"><span class="ic"><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V7z"/></svg></span><span data-i="h_more">Repo khác</span></h3>
+    <div class="mini" id="more-repos">
+      <a href="https://github.com/tonypham-hp/Image-caption-generator" target="_blank" rel="noopener"><b>Image-caption-generator</b><span data-i="m1">VGG16 + LSTM sinh mô tả ảnh, đánh giá BLEU</span><i>Deep Learning</i></a>
+      <a href="https://github.com/tonypham-hp/Face-Recognition...." target="_blank" rel="noopener"><b>Face-Recognition</b><span data-i="m2">Nhận diện khuôn mặt realtime bằng dlib embedding</span><i>Computer Vision</i></a>
+      <a href="https://github.com/tonypham-hp/Real-time-Human-Detection-Counting-HOG-" target="_blank" rel="noopener"><b>Human-Detection-HOG</b><span data-i="m3">Phát hiện và đếm người bằng HOG + SVM</span><i>Computer Vision</i></a>
+      <a href="https://github.com/tonypham-hp/Deep-Neural-Network" target="_blank" rel="noopener"><b>Deep-Neural-Network</b><span data-i="m4">Tự cài đặt DNN L-layer bằng NumPy</span><i>Deep Learning</i></a>
+      <a href="https://github.com/tonypham-hp/ai-agent-roadmap" target="_blank" rel="noopener"><b>ai-agent-roadmap</b><span data-i="m5">Tổng hợp tài nguyên học AI Agent, MCP, LLM</span><i>Learning</i></a>
+      <a href="https://github.com/tonypham-hp?tab=repositories" target="_blank" rel="noopener"><b data-i="m6">+ Xem tất cả</b><span data-i="m6s">Toàn bộ repository trên GitHub</span><i>github.com/tonypham-hp</i></a>
+    </div>
+  </section>
+
+  <!-- ===== ACHIEVEMENTS ===== -->
+  <section id="achievements" class="card tab">
+    <div class="kicker">// 04 achievements</div>
+    <h2 data-i="ach_h">Thành tích</h2>
+    <p data-i="ach_sub" class="sub">Giải thưởng, hackathon, thể thao và chứng chỉ.</p>
+
+    <div class="filters" data-filter="ach">
+      <button data-f="hack">Hackathon</button>
+      <button data-i="f_award" data-f="award">Giải thưởng</button>
+      <button data-i="f_sport" data-f="sport">Thể thao</button>
+      <button data-i="f_cert" data-f="cert">Chứng chỉ</button>
+    </div>
+
+    <div class="ach">
+      <div class="a-item gold has-photo" data-c="hack"><img class="a-photo" src="images/ach-denso2026.jpg" alt="Đội thi DENSO Factory Hacks 2026" loading="lazy"><div class="a-body"><div class="a-ic">🤖</div><div><h4 data-i="a5h">DENSO Factory Hacks 2026 · Top 5 toàn quốc</h4><p data-i="a5p">Team Leader - Product Manager dự án KaiLink, lọt Top 5 toàn quốc và vào vòng chung kết ngày <span class="hl-date">02/12/2026</span>.</p><span class="when">2026</span></div></div></div>
+      <div class="a-item gold has-photo" data-c="hack"><img class="a-photo" src="images/ach-hackatom.jpg" alt="Nhận chứng nhận tại Global Hackatom Việt Nam 2026" loading="lazy"><div class="a-body"><div class="a-ic">🏆</div><div><h4 data-i="a1h">Promising Award · Top 15 toàn quốc, Global Hackatom Việt Nam 2026</h4><p data-i="a1p">Team Leader đội NAHY. Đề xuất giải pháp hỗ trợ điều trị ung thư trong y học hạt nhân có ứng dụng AI.</p><span class="when">03/2026</span></div></div></div>
+      <div class="a-item  has-photo" data-c="hack"><img class="a-photo" src="images/ach-vaic2026.jpg" alt="Tham dự Vietnam AI Innovation Challenge 2026" loading="lazy"><div class="a-body"><div class="a-ic">🧠</div><div><h4 data-i="a3h">Top 12 · VAIC 2026 – Vietnam AI Innovation Challenge</h4><p data-i="a3p">Đội Cốm Delta, dự án AiLearn: nền tảng AI chẩn đoán lỗ hổng kiến thức của học sinh, phân loại lỗi hiểu sai và gợi ý lộ trình bổ trợ, kèm không gian làm việc cho giáo viên.</p><span class="when">07/2026</span></div></div></div>
+      <div class="a-item gold has-photo wide" data-c="award"><img class="a-photo" src="images/flowmate-cover.jpg" alt="FlowMate — Nền tảng AI tự động hoá marketing" loading="lazy"><div class="a-body"><div class="a-ic">🚀</div><div><h4 data-i="fma_h">FlowMate · Top 10 dự án khởi nghiệp, Đại học FPT Hà Nội</h4><p data-i="fma_p">Học kỳ Summer 2026, được nhà trường rót vốn đầu tư.</p><span class="when">Summer 2026</span></div></div></div>
+      <div class="a-item gold has-photo wide" data-c="award"><img class="a-photo vnv" src="images/ach-vnv2024.jpg" alt="Vinh danh Thủ lĩnh tình nguyện, Cộng đồng Tình nguyện Việt Nam 2024" loading="lazy"><div class="a-body"><div class="a-ic">🤝</div><div><h4 data-i="vnv_h">Vinh danh Thủ lĩnh Tình nguyện đạt thành tích xuất sắc</h4><p data-i="vnv_p">Cộng đồng Tình nguyện Việt Nam (VNV) ghi nhận thành tích xuất sắc trong hoạt động thiện nguyện cống hiến vì cộng đồng 6 tháng đầu năm 2024, với vai trò Ủy viên Thường trực Hội đồng hương Sinh viên Nam Định tại Hà Nội.</p><span class="when">24/08/2024</span> <a class="a-link" href="https://songtre.com.vn/chuong-trinh-gala-ky-niem-7-nam-thanh-lap-cong-dong-tinh-nguyen-viet-nam-ket-noi-nhung-trai-tim-thien-nguyen-p27862.html" target="_blank" rel="noopener"><span data-i="vnv_l">Đọc bài báo</span> ↗</a></div></div></div>
+      <div class="a-item gold" data-c="award"><div class="a-ic">🎓</div><div><h4 data-i="sv_h">Sinh viên Xuất sắc kỳ Spring 2026, Đại học FPT</h4><p data-i="sv_p">Sinh viên Giỏi các kỳ Summer 2024, Spring 2025, Summer 2025, Fall 2025, Summer 2026.</p><span class="when">2024 — 2026</span></div></div>
+      <div class="a-item" data-c="award"><div class="a-ic">🤖</div><div><h4 data-i="kh_h">Sáng tạo Khoa học Kỹ thuật tỉnh Nam Định</h4><ul class="a-list">
+        <li><b data-i="kh1">Giải Nhì: Robot chữa cháy</b><span>2023</span></li>
+        <li><b data-i="kh2">Giải Ba: Cánh tay robot</b><span>2022</span></li>
+        <li><b data-i="kh3">Giải Khuyến khích: Máy lọc không khí</b><span>2021</span></li>
+        <li><b data-i="kh4">Giải Ba Youth Science &amp; Innovation: Xà phòng dược liệu</b><span>2023</span></li>
+      </ul><span class="when">2021 — 2023</span></div></div>
+      <div class="a-item gold has-photo" data-c="sport"><img class="a-photo" src="images/tkd-2023.jpg" alt="Kỳ thi thăng đẳng Taekwondo quốc gia khu vực miền Bắc 2023" loading="lazy"><div class="a-body"><div class="a-ic">🥋</div><div><h4 data-i="sp1h">Đạt đẳng Liên đoàn Taekwondo Việt Nam</h4><p data-i="sp1p">Hiện là huấn luyện viên tại CLB Taekwondo Đông A, Nam Định.</p><span class="when">2023</span></div></div></div>
+      <div class="a-item has-photo" data-c="sport"><img class="a-photo" src="images/tkd-2022.jpg" alt="Đội Taekwondo tại Đại hội Thể dục Thể thao" loading="lazy"><div class="a-body"><div class="a-ic">🏅</div><div><h4 data-i="sp2h">Vận động viên Taekwondo tỉnh Nam Định</h4><p data-i="sp2p">Thi đấu trong đội tuyển Taekwondo của tỉnh.</p><span class="when">2020</span></div></div></div>
+      <div class="a-item gold" data-c="cert"><div class="a-ic">🎓</div><div><h4 data-i="cert_sum_h">72+ khoá học có chứng chỉ</h4><p data-i="cert_sum_p">Trên Coursera và Udemy, trong đó có 8 chương trình chuyên ngành (Specialization) từ IBM, DeepLearning.AI, UC Irvine, University of Minnesota…</p><span class="when">2024 — 2026</span></div></div>
+      <div class="a-item" data-c="cert"><div class="a-ic">📜</div><div><h4>IBM AI Enterprise Workflow</h4><p>IBM · Specialization</p><span class="when">06/2026</span></div></div>
+      <div class="a-item" data-c="cert"><div class="a-ic">📜</div><div><h4>Project Management Principles and Practices</h4><p>University of California, Irvine · Specialization</p><span class="when">05/2026</span></div></div>
+      <div class="a-item" data-c="cert"><div class="a-ic">📜</div><div><h4>Natural Language Processing</h4><p>DeepLearning.AI · Specialization</p><span class="when">03/2026</span></div></div>
+      <div class="a-item" data-c="cert"><div class="a-ic">📜</div><div><h4>AI for Scientific Research</h4><p>LearnQuest · Specialization</p><span class="when">11/2025</span></div></div>
+      <div class="a-item" data-c="cert"><div class="a-ic">📜</div><div><h4>IBM Introduction to Machine Learning</h4><p>IBM · Specialization</p><span class="when">06/2025</span></div></div>
+      <div class="a-item" data-c="cert"><div class="a-ic">📜</div><div><h4>Software Development Lifecycle</h4><p>University of Minnesota · Specialization</p><span class="when">05/2025</span></div></div>
+      <div class="a-item" data-c="cert"><div class="a-ic">📜</div><div><h4>AI Foundations for Everyone</h4><p>IBM · Specialization</p><span class="when">09/2024</span></div></div>
+      <div class="a-item" data-c="cert"><div class="a-ic">📜</div><div><h4>Academic Skills for University Success</h4><p>The University of Sydney · Specialization</p><span class="when">06/2024</span></div></div>
+      <div class="a-item" data-c="cert"><div class="a-ic">📜</div><div><h4>AI Engineer Core Track: LLM, RAG, QLoRA, Agents</h4><p>Udemy</p><span class="when">11/2025</span></div></div>
+    </div>
+  </section>
+
+  <!-- ===== CONTACT ===== -->
+  <section id="contact" class="card tab">
+    <div class="kicker">// 05 contact</div>
+    <h2 data-i="ct_h">Liên hệ</h2>
+    <p data-i="ct_sub" class="sub">Nhận hỗ trợ dự án, cố vấn và hợp tác phát triển sản phẩm. Hãy kể cho tôi về bài toán của bạn.</p>
+    
+    <h3 class="blk" style="margin-top:6px"><span class="ic"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 00-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 005.4-5.4l-2.5 2.5-2.4-.6-.6-2.4 2.5-2.5z"/></svg></span><span data-i="sv_hd">Dịch vụ tôi nhận</span></h3>
+    <div class="offer">
+      <div class="of"><span class="ic"><svg viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></svg></span><h4 data-i="sv1t">Hỗ trợ dự án IoT &amp; phần cứng</h4></div>
+      <div class="of"><span class="ic"><svg viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5L2 9z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/></svg></span><h4 data-i="sv2t">Coach &amp; mentor STEM / KHKT</h4></div>
+      <div class="of"><span class="ic"><svg viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 4l-3 16"/></svg></span><h4 data-i="sv3t">Phát triển phần mềm &amp; AI</h4></div>
+    </div>
+    <h3 class="blk"><span class="ic"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.9M16 3.1a4 4 0 010 7.8"/></svg></span><span data-i="pt_hd">Đã làm việc &amp; hợp tác cùng</span></h3>
+    <div class="partners"><a class="pt" href="https://algoplatform.vn/" target="_blank" rel="noopener"><img src="images/partners/algo.png" alt="Algo Platform" loading="lazy" onerror="this.remove()"><b class="algo-wm">Algo<span>Platform</span></b></a><div class="pt"><img src="images/partners/denso.png" alt="DENSO Manufacturing Vietnam" loading="lazy" onerror="this.remove()"><b>DENSO Manufacturing Vietnam</b></div><div class="pt"><img src="images/partners/fpt.png" alt="Đại học FPT" loading="lazy" onerror="this.remove()"><b>Đại học FPT</b></div><div class="pt"><img src="images/partners/flowmate.png" alt="FlowMate.vn" loading="lazy" onerror="this.remove()"><b>FlowMate.vn</b></div><a class="pt" href="https://www.facebook.com/quantafb4/" target="_blank" rel="noopener"><img src="images/partners/quanta.png" alt="Quanta Computer" loading="lazy" onerror="this.remove()"><b>Quanta Computer (QMH)</b></a><a class="pt" href="https://academy.rclabs.vn/" target="_blank" rel="noopener"><img class="pt-dark" src="images/partners/rclabs.jpg" alt="RC Labs Academy" loading="lazy" onerror="this.remove()"><b>RC Labs Academy</b></a></div>
+    <h3 class="blk"><span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span><span data-i="ct_hd2">Liên hệ</span></h3>
+    <div class="cta">
+      <div class="cta-main">
+        <h4 data-i="ct_h4">Bạn có dự án cần hỗ trợ?</h4>
+        <p data-i="ct_p">Gửi email hoặc nhắn Zalo kèm mô tả ngắn về dự án, tôi sẽ phản hồi để trao đổi phạm vi, thời gian và chi phí.</p>
+        <div class="row">
+          <a class="btn primary js-mail" href="mailto:quanghuybk25@gmail.com"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span data-i="ct_mail">Gửi email</span></a>
+          <a class="btn" href="https://zalo.me/0325492361" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 01-11.6 7.1L4 20l1-4.6A8 8 0 1121 12z"/></svg><span data-i="ct_zalo">Nhắn Zalo</span></a>
+        </div>
+      </div>
+      <div class="cta-list">
+        <a href="https://github.com/tonypham-hp" target="_blank" rel="noopener"><span class="ic"><i class="fa-brands fa-github"></i></span><div><b>GitHub</b><small>tonypham-hp</small></div><span class="arr">↗</span></a>
+        <a href="https://www.linkedin.com/in/tonyphamhp/" target="_blank" rel="noopener"><span class="ic"><i class="fa-brands fa-linkedin-in"></i></span><div><b>LinkedIn</b><small>in/tonyphamhp</small></div><span class="arr">↗</span></a>
+        <a href="https://www.facebook.com/tonypham2502" target="_blank" rel="noopener"><span class="ic"><i class="fa-brands fa-facebook-f"></i></span><div><b>Facebook</b><small>tonypham2502</small></div><span class="arr">↗</span></a>
+        <a href="https://www.instagram.com/tonypham_hp" target="_blank" rel="noopener"><span class="ic ig-ic"><i class="fa-brands fa-instagram"></i></span><div><b>Instagram</b><small>@tonypham_hp</small></div><span class="arr">↗</span></a>
+      </div>
+    </div>
+  </section>
+
+  
+</main>
+</div>
+
+<script>
+// Bộ lọc dự án / thành tích
+document.querySelectorAll('.filters').forEach(bar=>{
+  const scope = bar.parentElement;
+  const items = scope.querySelectorAll(bar.dataset.filter==='proj' ? '.proj' : '.a-item');
+  bar.addEventListener('click',e=>{
+    const b=e.target.closest('button'); if(!b) return;
+    bar.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));
+    const f=b.dataset.f;
+    items.forEach(it=>it.classList.toggle('hide', f!=='all' && !it.dataset.c.split(' ').includes(f)));
+  });
+  const first=bar.querySelector('button'); if(first) first.click();
+});
+
+// Hiện dần thẻ hồ sơ
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+// Chuyển tab: bấm mục nào chỉ hiện mục đó
+const tabs=[...document.querySelectorAll('main section.tab')];
+const links=[...document.querySelectorAll('.topnav a')];
+const ids=tabs.map(t=>t.id);
+function showTab(id,scroll){
+  if(!ids.includes(id)) id='about';
+  tabs.forEach(t=>t.classList.toggle('show',t.id===id));
+  links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+id));
+  if(scroll){const nav=document.querySelector('.topnav');const y=nav.getBoundingClientRect().top+window.scrollY-24;if(window.scrollY>y)window.scrollTo({top:y,behavior:'smooth'})}
+}
+links.forEach(a=>a.addEventListener('click',e=>{
+  e.preventDefault();const id=a.getAttribute('href').slice(1);
+  try{history.replaceState(null,'','#'+id)}catch(_){}
+  showTab(id,true);
+}));
+window.addEventListener('hashchange',()=>showTab(location.hash.slice(1),true));
+showTab(location.hash.slice(1),false);
+
+// ===== Giao diện sáng / tối =====
+const root=document.documentElement;
+document.getElementById('mode').addEventListener('click',()=>{
+  const m=root.getAttribute('data-mode')==='light'?'dark':'light';
+  root.setAttribute('data-mode',m);
+  try{localStorage.setItem('pqh-mode',m)}catch(_){}
+});
+
+// ===== Ngôn ngữ VI / EN / JA =====
+// Muốn sửa bản dịch: tìm đúng khoá (data-i) trong I18N bên dưới
+const I18N={"fm_ban": {"en": "An AI platform that automates multi-channel marketing for Vietnamese fashion shops.", "ja": "ベトナムのアパレルショップ向けに、マルチチャネル・マーケティングを自動化するAIプラットフォーム。"}, "lbl_email": {"en": "Email", "ja": "メール"}, "lbl_phone": {"en": "Phone", "ja": "電話"}, "lbl_dob": {"en": "Date of birth", "ja": "生年月日"}, "lbl_loc": {"en": "Location", "ja": "所在地"}, "loc": {"en": "Thach That, Hanoi", "ja": "ハノイ市タックタット"}, "nav_about": {"en": "About", "ja": "自己紹介"}, "nav_resume": {"en": "Experience", "ja": "経歴"}, "nav_proj": {"en": "Projects", "ja": "プロジェクト"}, "nav_ach": {"en": "Achievements", "ja": "実績"}, "nav_contact": {"en": "Contact", "ja": "連絡先"}, "hero_h": {"en": "An IT person who loves economics and sports. I use <em>AI and product thinking</em> to solve business problems.", "ja": "IT出身で、経済とスポーツが好き。<em>AIとプロダクト思考</em>で、企業の課題を解決します。"}, "hero_p": {"en": "I'm a final-year Artificial Intelligence student at FPT University Hanoi, passionate about technology, economics and entrepreneurship. I currently work as an AI Engineer and Business Analyst in Fintech, and I'm the founder of FlowMate.vn, an AI platform that supports marketing for small businesses. Alongside software, I have a long-standing passion for IoT, robotics and hardware, with many products already put to real-world use. I aim to combine AI, data and product thinking to help businesses operate more efficiently and make better decisions.", "ja": "FPT大学ハノイ校 人工知能専攻の最終学年で、テクノロジー・経済・起業に強い関心を持っています。現在はFintech分野でAIエンジニア兼ビジネスアナリストとして働きながら、小規模事業者のマーケティングを支援するAIプラットフォーム「FlowMate.vn」の創業者でもあります。ソフトウェアと並行して、IoT・ロボット・ハードウェアにも長年情熱を注ぎ、実際に活用されている製品を数多く手がけてきました。AI・データ・プロダクト思考を組み合わせ、企業がより効率的に運営し、的確な意思決定を行えるよう支援することを目指しています。"}, "st1": {"en": "GPA · 50% scholarship", "ja": "GPA・50%奨学金"}, "st2": {"en": "AI, IoT &amp; Fintech projects", "ja": "AI・IoT・Fintechのプロジェクト"}, "st3": {"en": "Hackathon team leader", "ja": "ハッカソンのチームリーダー"}, "st4": {"en": "Coursera &amp; Udemy certificates", "ja": "Coursera・Udemy修了証"}, "h_traj": {"en": "Career path", "ja": "キャリアの歩み"}, "h_svc": {"en": "What I'm doing", "ja": "現在の取り組み"}, "h_edu": {"en": "Education", "ja": "学歴"}, "h_skill": {"en": "Skills", "ja": "スキル"}, "h_more": {"en": "More repositories", "ja": "その他のリポジトリ"}, "stg1": {"en": "Robots, Arduino/ESP32 and computer vision with YOLO and OpenCV. Provincial science and engineering awards.", "ja": "ロボット、Arduino/ESP32、YOLOとOpenCVによる画像認識。省の科学技術コンテストで受賞。"}, "stg2": {"en": "Analysing securities business processes; designing and building MVPs for OMS, Analytics Hub and P2P at Algo. Personal product: FlowMate.", "ja": "証券業務の分析、AlgoでのOMS・Analytics Hub・P2PのMVP設計と開発。個人プロダクト：FlowMate。"}, "stg3": {"en": "Leading fintech and AI products from idea to market.", "ja": "金融テクノロジーとAIのプロダクトを、アイデアから市場投入までリードする。"}, "svc2": {"en": "Requirements gathering, user flows, wireframes and functional specs. Turning business processes into real products.", "ja": "要件定義、ユーザーフロー、ワイヤーフレーム、機能仕様。業務を実際のプロダクトに落とし込みます。"}, "svc3h": {"en": "Fintech &amp; Data", "ja": "Fintech・データ"}, "svc3": {"en": "HOSE securities operations, algorithmic orders, company analysis and KPI dashboards.", "ja": "HOSEの証券業務、アルゴリズム注文、企業分析、KPIダッシュボード。"}, "svc4": {"en": "ESP32 and Arduino, integrating hardware with AI: autonomous robots and wireless printing devices.", "ja": "ESP32とArduinoで、ハードウェアとAIを統合：自律走行ロボット、ワイヤレス印刷デバイス。"}, "res_h": {"en": "Experience", "ja": "経歴"}, "res_sub": {"en": "Work, education and skills.", "ja": "職歴・学歴・スキル。"}, "org_algo": {"en": "Algo Platform · Algo Investment Algorithm JSC", "ja": "Algo Platform・Algo投資アルゴリズム株式会社"}, "al1": {"en": "Analyse securities business processes, gather requirements and write functional specs for Fintech products.", "ja": "証券業務を分析し、Fintechプロダクトの要件定義と機能仕様を作成。"}, "al2": {"en": "Designed MVPs for ALGO Analytics Hub, OMS Algo (algorithmic orders on HOSE) and ALGO P2P.", "ja": "ALGO Analytics Hub、OMS Algo（HOSEのアルゴリズム注文）、ALGO P2PのMVPを設計。"}, "al3": {"en": "Run UAT, and track and analyse listed companies.", "ja": "UATを実施し、上場企業を調査・分析。"}, "org_fm": {"en": "FlowMate (personal project)", "ja": "FlowMate（個人プロジェクト）"}, "fm1": {"en": "Building an AI platform that automates multi-channel marketing for small shops.", "ja": "小規模ショップ向けのマルチチャネル・マーケティング自動化AIプラットフォームを開発。"}, "fm2": {"en": "Analysing user needs; designing campaign workflows and the KPI system.", "ja": "ユーザーニーズを分析し、キャンペーンのワークフローとKPI体系を設計。"}, "fm3": {"en": "Coordinating and running a 12-person team (Dev, AI, Marketing).", "ja": "開発・AI・マーケティングの12名チームを統括・運営。"}, "dn1": {"en": "Gathered department requirements and built an AI chatbot for maintenance support.", "ja": "部門の要件をヒアリングし、保全業務向けAIチャットボットを開発。"}, "dn2": {"en": "Analysed warehouse operations data, proposed metrics and built KPI dashboards for data-driven decisions.", "ja": "倉庫の運用データを分析し、指標を提案、意思決定を支えるKPIダッシュボードを構築。"}, "dn3": {"en": "Delivered 3 projects during the internship.", "ja": "インターン期間中に3つのプロジェクトを完遂。"}, "clb_h": {"en": "Club President", "ja": "クラブ会長"}, "clb_o": {"en": "Thien Truong Club · Nam Dinh Student Association in Hanoi", "ja": "Thien Truongクラブ・ハノイ在住ナムディン出身学生会"}, "clb1": {"en": "Led the student community and organised volunteer, cultural and sports activities.", "ja": "学生コミュニティを率い、ボランティア・文化・スポーツ活動を企画運営。"}, "edu_h": {"en": "B.Sc. in Artificial Intelligence", "ja": "人工知能 学士課程"}, "edu_o": {"en": "FPT University · Hanoi", "ja": "FPT大学・ハノイ"}, "edu1": {"en": "GPA <b>3.4/4</b>, merit scholarship covering 50% of tuition for the full program.", "ja": "GPA <b>3.4/4</b>、全課程の授業料50%を免除する成績優秀者奨学金。"}, "edu2": {"en": "Excellent Student, Spring 2026; Good Student for 5 terms.", "ja": "2026年春学期 優秀学生、5学期にわたり優良学生。"}, "sk_prog": {"en": "Programming &amp; Web", "ja": "プログラミング・Web"}, "sk_iot": {"en": "IoT · Tools · Languages", "ja": "IoT・ツール・言語"}, "pj_h": {"en": "Projects", "ja": "プロジェクト"}, "pj_sub": {"en": "Selected projects. Source code is on GitHub.", "ja": "主なプロジェクト。ソースコードはGitHubで公開しています。"}, "all": {"en": "All", "ja": "すべて"}, "oms_t": {"en": "OMS Algo: algorithmic order management for HOSE", "ja": "OMS Algo：HOSE向けアルゴリズム注文管理システム"}, "oms_p": {"en": "An advanced order management system for clients and dealers. Supports Stop, Stop Limit, Take Profit, Trailing Stop, OCO, Bracket, Iceberg, TWAP, VWAP and POV orders. Parent orders are split into child orders, with fill tracking, error handling and reconciliation. The demo has 12 screens, a dockable workspace, 4 themes, a market simulator and Vitest and Playwright tests.", "ja": "顧客とディーラー向けの高度な注文管理システム。Stop、Stop Limit、Take Profit、Trailing Stop、OCO、Bracket、Iceberg、TWAP、VWAP、POV注文に対応。親注文を子注文に分割し、約定追跡・エラー処理・照合を行います。デモは12画面、ドッキング式ワークスペース、4つのテーマ、市場シミュレーター、VitestとPlaywrightによるテストを備えています。"}, "hub_p": {"en": "Consolidated 42 proposed features into one MVP with 7 domains and 41 screens: market overview, Company 360, AI chatbot, watchlist and global search. Includes a custom canvas charting library.", "ja": "提案された42機能を、7領域・41画面のMVPに統合：市場概況、企業360、AIチャットボット、ウォッチリスト、横断検索。独自のCanvasチャートライブラリを搭載。"}, "p2p_t": {"en": "ALGO P2P: lending sandbox", "ja": "ALGO P2P：融資サンドボックス"}, "p2p_p": {"en": "A prototype of 4 business flows (A1–A4) for a P2P platform: static demo, real exploration, virtual capital with history and full UAT. Used to validate user journeys before development.", "ja": "P2Pプラットフォームの4つの業務フロー（A1〜A4）の試作：静的デモ、実地検証、履歴付きの仮想資金、フルUAT。開発前にユーザージャーニーを検証するために使用。"}, "fm_t": {"en": "FlowMate: AI marketing platform for small shops", "ja": "FlowMate：小規模ショップ向けAIマーケティング基盤"}, "fm_p": {"en": "Helps fashion shops automate multi-channel campaigns: Brand Memory, AI Timeline Campaign, AI-generated content and images, auto-publishing to Facebook, Instagram and TikTok, plus a KPI dashboard.", "ja": "アパレルショップのマルチチャネル施策を自動化：Brand Memory、AI Timeline Campaign、AIによる文章・画像生成、Facebook・Instagram・TikTokへの自動投稿、KPIダッシュボード。"}, "rag_t": {"en": "VietRAG: Vietnamese legal &amp; financial chatbot", "ja": "VietRAG：ベトナムの法律・金融チャットボット"}, "rag_p": {"en": "A hybrid RAG system combining BM25 with FAISS embeddings over laws, CPI, OHLCV, RSI and ATR data. Answers in Vietnamese with legal citations; adaptive top-k reduces hallucination.", "ja": "法令・CPI・OHLCV・RSI・ATRデータを対象に、BM25とFAISS埋め込みを組み合わせたハイブリッドRAG。条文を引用してベトナム語で回答し、adaptive top-kでハルシネーションを抑制。"}, "fb_t": {"en": "Football AI: match analysis with YOLOv8", "ja": "Football AI：YOLOv8による試合分析"}, "fb_p": {"en": "Real-time detection of players, referees and the ball, with team classification, tracking and projection onto a 2D pitch map for tactical analysis.", "ja": "選手・審判・ボールをリアルタイムで検出。チーム分類とトラッキングを行い、2Dピッチマップに投影して戦術分析に活用。"}, "esp_p": {"en": "Turns an old USB-only printer into a wireless printer and scanner with a single ESP32-S3 board. Print from iPhone, Mac and Android without drivers, plus a web app to print, scan and assemble PDFs.", "ja": "ESP32-S3ボード1枚で、古いUSBプリンターをワイヤレスのプリンター兼スキャナーに。iPhone・Mac・Androidからドライバー不要で印刷でき、印刷・スキャン・PDF作成用のWebアプリも搭載。"}, "kpi_t": {"en": "Data analysis system &amp; KPI dashboard", "ja": "データ分析システムとKPIダッシュボード"}, "kpi_p": {"en": "Collected and standardised operations data, defined KPI logic and built near-real-time monitoring dashboards. Also a real-time PLC dashboard with per-machine alert thresholds.", "ja": "運用データを収集・標準化し、KPIロジックを定義して準リアルタイムのダッシュボードを構築。機械ごとのアラート閾値を持つPLCリアルタイムダッシュボードも開発。"}, "zl_t": {"en": "Zalo bot: Japanese teaching assistant", "ja": "Zalo日本語学習アシスタントBot"}, "zl_p": {"en": "A Gemini-powered bot that explains kanji and JLPT N5–N1 grammar, and translates and corrects learners' sentences. It replies only when called, mimics human typing and uses cooldowns to protect the account.", "ja": "Geminiを使い、漢字やJLPT N5〜N1の文法を解説し、学習者の文の翻訳・添削を行うBot。呼ばれた時だけ応答し、人間らしい入力を再現し、クールダウンでアカウントを保護します。"}, "indep": {"en": "Independent project", "ja": "個人プロジェクト"}, "m1": {"en": "VGG16 + LSTM image captioning, BLEU evaluation", "ja": "VGG16 + LSTMによる画像キャプション生成、BLEU評価"}, "m2": {"en": "Real-time face recognition with dlib embeddings", "ja": "dlib埋め込みによるリアルタイム顔認識"}, "m3": {"en": "People detection and counting with HOG + SVM", "ja": "HOG + SVMによる人物検出とカウント"}, "m4": {"en": "L-layer DNN implemented from scratch in NumPy", "ja": "NumPyでL層DNNをゼロから実装"}, "m5": {"en": "Curated learning resources for AI agents, MCP and LLMs", "ja": "AIエージェント・MCP・LLMの学習リソース集"}, "m6": {"en": "+ View all", "ja": "+ すべて見る"}, "m6s": {"en": "All repositories on GitHub", "ja": "GitHub上の全リポジトリ"}, "ach_h": {"en": "Achievements", "ja": "実績"}, "ach_sub": {"en": "Awards, hackathons, sports and certificates.", "ja": "受賞歴・ハッカソン・スポーツ・資格。"}, "f_award": {"en": "Awards", "ja": "受賞"}, "f_cert": {"en": "Certificates", "ja": "資格"}, "a1h": {"en": "Promising Award · National Top 15, Global Hackatom Vietnam 2026", "ja": "Promising Award・全国トップ15（Global Hackatom Vietnam 2026）"}, "a1p": {"en": "Team leader of NAHY. Proposed an AI-assisted cancer treatment support solution in nuclear medicine.", "ja": "チームNAHYのリーダー。核医学分野で、AIを活用したがん治療支援ソリューションを提案。"}, "a3h": {"en": "Top 12 · VAIC 2026 – Vietnam AI Innovation Challenge", "ja": "トップ12・VAIC 2026（Vietnam AI Innovation Challenge）"}, "a3p": {"en": "Team Cốm Delta, AiLearn: an AI platform that diagnoses students' knowledge gaps, classifies misconceptions and recommends remediation paths, with a workspace for teachers.", "ja": "チーム「Cốm Delta」：AiLearn：生徒の知識の抜けを診断し、誤概念を分類して補習ルートを提案するAIプラットフォーム。教師向けワークスペースも備えています。"}, "a5h": {"en": "DENSO Factory Hacks 2026 · National Top 5", "ja": "DENSO Factory Hacks 2026・全国トップ5"}, "ct_h": {"en": "Contact", "ja": "連絡先"}, "ct_sub": {"en": "Available for project support, mentoring and product collaboration. Tell me about your problem.", "ja": "プロジェクト支援、メンタリング、プロダクト開発の協業を承ります。課題をお聞かせください。"}, "ct_h4": {"en": "Have a project that needs support?", "ja": "支援が必要なプロジェクトはありますか？"}, "ct_p": {"en": "Send an email or a Zalo message with a short project description, and I'll get back to discuss scope, timeline and cost.", "ja": "プロジェクトの概要を添えてメールまたはZaloでご連絡ください。範囲・期間・費用についてご相談します。"}, "ct_mail": {"en": "Send email", "ja": "メールを送る"}, "ct_zalo": {"en": "Message on Zalo", "ja": "Zaloで連絡"}, "ct_phone": {"en": "Phone", "ja": "電話"}, "c_it": {"en": "IT native", "ja": "IT出身"}, "c_inn": {"en": "Passionate about tech &amp; innovation", "ja": "テクノロジーとイノベーションが好き"}, "c_biz": {"en": "Business &amp; management mindset", "ja": "ビジネス・経営志向"}, "c_ma": {"en": "Martial arts", "ja": "武道"}, "c_fb": {"en": "Football", "ja": "サッカー"}, "hero_p2": {"en": "Beyond my technical background, I continuously sharpen my analytical thinking, management skills and ability to lead. I have taken the leader role in every group I've joined, from projects and hackathons to clubs and volunteer work. Outside work, I'm a Taekwondo coach and play many sports. My goal is to keep raising my expertise and create practical value for businesses and society through technology and innovation.", "ja": "技術的な基盤に加え、分析的思考力、マネジメント力、リーダーシップを日々磨いています。プロジェクトやハッカソンからクラブ活動、ボランティアまで、所属したすべての組織でリーダーを務めてきました。仕事以外ではテコンドーのコーチを務め、さまざまなスポーツにも取り組んでいます。専門性を高め続け、テクノロジーとイノベーションを通じて企業と社会に実質的な価値を生み出すことが私の目標です。"}, "s1t": {"en": "AI / ML Engineering", "ja": "AI / ML エンジニアリング"}, "s1p": {"en": "RAG (BM25 + FAISS), LLM, Computer Vision (YOLOv8, OpenCV), Deep Learning (PyTorch, TensorFlow).", "ja": "RAG (BM25 + FAISS), LLM, Computer Vision (YOLOv8, OpenCV), Deep Learning (PyTorch, TensorFlow)."}, "s2t": {"en": "Business Analysis", "ja": "ビジネス分析"}, "s2p": {"en": "Requirements gathering, user flows, wireframes and functional specs. Turning business processes into real products.", "ja": "要件定義、ユーザーフロー、ワイヤーフレーム、機能仕様。業務を実際のプロダクトに落とし込みます。"}, "s4t": {"en": "IoT &amp; Tech Entrepreneurship", "ja": "IoT・テック起業"}, "s4p": {"en": "Founder of FlowMate.vn and leader of a team building hardware solutions for businesses, managing products from idea to market.", "ja": "FlowMate.vnを創業し、企業向けハードウェアソリューションを開発するチームを率い、アイデアから市場投入までプロダクトを管理しています。"}, "s3t": {"en": "Fintech &amp; Data", "ja": "Fintech・データ"}, "s3p": {"en": "HOSE securities operations, algorithmic orders, company analysis and KPI dashboards.", "ja": "HOSEの証券業務、アルゴリズム注文、企業分析、KPIダッシュボード。"}, "cert_sum_h": {"en": "72+ certified courses", "ja": "修了証付きコース 72件以上"}, "cert_sum_p": {"en": "On Coursera and Udemy, including 8 Specializations from IBM, DeepLearning.AI, UC Irvine, University of Minnesota…", "ja": "CourseraとUdemyで受講。IBM、DeepLearning.AI、UCアーバイン、ミネソタ大学などの専門講座8件を含みます。"}, "dn4": {"en": "Built a system connecting PLC data → server → web for real-time machine monitoring.", "ja": "PLC → サーバー → Web をつなぐデータ連携システムを構築し、設備をリアルタイムで監視。"}, "tkd_h": {"en": "Taekwondo Coach", "ja": "テコンドー コーチ"}, "tkd_o": {"en": "Dong A Taekwondo Club · Nam Dinh", "ja": "ドンアー・テコンドークラブ・ナムディン"}, "tkd1": {"en": "Coach students directly at the club.", "ja": "クラブで門下生を直接指導。"}, "tkd2": {"en": "Nam Dinh provincial Taekwondo athlete in 2020; awarded a Dan grade by the Vietnam Taekwondo Federation in 2023.", "ja": "2020年ナムディン省テコンドー代表選手。2023年にベトナム・テコンドー連盟の段位を取得。"}, "f_sport": {"en": "Sports", "ja": "スポーツ"}, "sp1h": {"en": "Dan grade, Vietnam Taekwondo Federation", "ja": "ベトナム・テコンドー連盟 段位取得"}, "sp1p": {"en": "Now a coach at Dong A Taekwondo Club, Nam Dinh.", "ja": "現在はナムディンのドンアー・テコンドークラブでコーチを務める。"}, "sp2h": {"en": "Nam Dinh provincial Taekwondo athlete", "ja": "ナムディン省 テコンドー代表選手"}, "sp2p": {"en": "Competed on the province's Taekwondo team.", "ja": "省のテコンドー代表チームで出場。"}, "r1t": {"en": "Autonomous Carrier Robot (ACR)", "ja": "自律搬送ロボット（ACR）"}, "r1r": {"en": "Team Leader · DENSO Factory Hacks 2025", "ja": "チームリーダー・DENSO Factory Hacks 2025"}, "r1p": {"en": "An autonomous robot that optimises material flow in the factory, combining AI, embedded systems and computer vision for localisation and obstacle avoidance.", "ja": "AI・組込みシステム・画像認識を組み合わせ、位置推定と障害物回避を行いながら工場内の資材搬送を最適化する自律ロボット。"}, "r2t": {"en": "Firefighting robot", "ja": "消火ロボット"}, "r2r": {"en": "Provincial Second Prize · Nam Dinh Science &amp; Engineering Fair", "ja": "省大会 2位・ナムディン省 科学技術創造コンテスト"}, "r2p": {"en": "A firefighting-support robot I designed, programmed and built for the provincial Science &amp; Engineering Fair.", "ja": "省の科学技術創造コンテストに向けて、自ら設計・プログラミング・製作した消火支援ロボット。"}, "r3t": {"en": "Robotic arm", "ja": "ロボットアーム"}, "r3r": {"en": "Provincial Third Prize · Nam Dinh Science &amp; Engineering Fair", "ja": "省大会 3位・ナムディン省 科学技術創造コンテスト"}, "r3p": {"en": "A robotic arm with self-designed mechanics and control programming, entered in the provincial Science &amp; Engineering Fair.", "ja": "機構設計から制御プログラムまで自作したロボットアーム。省の科学技術創造コンテストに出場。"}, "r4t": {"en": "Air purifier", "ja": "空気清浄機"}, "r4r": {"en": "Provincial Consolation Prize · Nam Dinh Science &amp; Engineering Fair", "ja": "省大会 奨励賞・ナムディン省 科学技術創造コンテスト"}, "r4p": {"en": "A self-built air purification device entered in the provincial Science &amp; Engineering Fair.", "ja": "自作の空気清浄装置。省の科学技術創造コンテストに出場。"}, "a5p": {"en": "Team Leader &amp; Product Manager of the KaiLink project, which reached the national Top 5 and the final round on <span class=\"hl-date\">02/12/2026</span>.", "ja": "チームリーダー兼プロダクトマネージャーとしてプロジェクトKaiLinkで全国トップ5に入り、<span class=\"hl-date\">2026年12月2日</span>の決勝に進出。"}, "fma_h": {"en": "FlowMate · Top 10 startup projects, FPT University Hanoi", "ja": "FlowMate・FPT大学ハノイ校 スタートアップ トップ10"}, "fma_p": {"en": "Summer 2026 term, awarded seed funding by the university.", "ja": "2026年夏学期。大学から出資を受けました。"}, "fm4": {"en": "Top 10 startup projects at FPT University Hanoi (Summer 2026), funded by the university.", "ja": "FPT大学ハノイ校 スタートアップ トップ10（2026年夏学期）に選ばれ、大学から出資を獲得。"}, "sv_h": {"en": "Excellent Student, Spring 2026 · FPT University", "ja": "優秀学生（2026年春学期）・FPT大学"}, "sv_p": {"en": "Good Student Award: Summer 2024, Spring 2025, Summer 2025, Fall 2025, Summer 2026.", "ja": "優良学生：2024年夏、2025年春、2025年夏、2025年秋、2026年夏。"}, "kh_h": {"en": "Nam Dinh Provincial Science &amp; Engineering Fair", "ja": "ナムディン省 科学技術創造コンテスト"}, "kh1": {"en": "Second Prize: Firefighting robot", "ja": "2位：消火ロボット"}, "kh2": {"en": "Third Prize: Robotic arm", "ja": "3位：ロボットアーム"}, "kh3": {"en": "Consolation Prize: Air purifier", "ja": "奨励賞：空気清浄機"}, "kh4": {"en": "Third Prize, Youth Science &amp; Innovation: Herbal soap", "ja": "青少年科学イノベーション 3位：薬用石けん"}, "sv_hd": {"en": "Services I offer", "ja": "提供サービス"}, "sv1t": {"en": "IoT &amp; hardware projects", "ja": "IoT・ハードウェア開発支援"}, "sv1p": {"en": "Consulting, design and delivery of IoT devices, robots and PLC → server → web data systems for businesses.", "ja": "企業向けにIoT機器、ロボット、PLC → サーバー → Webのデータ収集システムを設計・構築します。"}, "sv2t": {"en": "STEM / Science fair coaching", "ja": "STEM・科学技術コンテスト指導"}, "sv2p": {"en": "Guiding students from idea and building to presenting at STEM and science &amp; engineering competitions.", "ja": "STEM・科学技術コンテストに向けて、アイデア出しから製作、発表まで学生に伴走します。"}, "sv3t": {"en": "Software &amp; AI development", "ja": "ソフトウェア・AI開発"}, "sv3p": {"en": "Business analysis, MVPs, web apps, AI chatbots and data dashboards built to your needs.", "ja": "業務分析、MVP、Webアプリ、AIチャットボット、データダッシュボードをご要望に合わせて開発します。"}, "pt_hd": {"en": "Worked &amp; collaborated with", "ja": "協業実績"}, "ct_hd2": {"en": "Get in touch", "ja": "お問い合わせ"}, "vnv_h": {"en": "Honoured as an Outstanding Volunteer Leader", "ja": "優秀ボランティアリーダーとして表彰"}, "vnv_p": {"en": "Recognised by the Vietnam Volunteer Community (VNV) for outstanding charity and community service in the first half of 2024, as Standing Member of the Nam Dinh Student Association in Hanoi.", "ja": "ハノイ在住ナムディン出身学生会の常任委員として、2024年上半期の慈善・地域貢献活動における優れた功績により、ベトナム・ボランティア・コミュニティ（VNV）から表彰されました。"}, "vnv_l": {"en": "Read the article", "ja": "記事を読む"}, "sk1t": {"en": "Business Analysis", "ja": "ビジネス分析"}, "sk1v": {"en": "Requirements gathering, user flows &amp; wireframes, functional specs, UAT", "ja": "要件定義、ユーザーフロー・ワイヤーフレーム、機能仕様、UAT"}, "sk2t": {"en": "Product &amp; Management", "ja": "プロダクト・マネジメント"}, "sk2v": {"en": "Product roadmap, Agile / Scrum, project management, team coordination", "ja": "プロダクトロードマップ、Agile / Scrum、プロジェクト管理、チーム運営"}, "sk3t": {"en": "AI &amp; Data", "ja": "AI・データ"}, "sk3v": {"en": "Python, PyTorch, LLM / RAG, Computer Vision, SQL, Pandas", "ja": "Python、PyTorch、LLM / RAG、画像認識、SQL、Pandas"}, "sk4t": {"en": "Software development", "ja": "ソフトウェア開発"}, "sk4v": {"en": "TypeScript / React, Node.js, ASP.NET Core", "ja": "TypeScript / React、Node.js、ASP.NET Core"}, "sk5t": {"en": "IoT &amp; Hardware", "ja": "IoT・ハードウェア"}, "sk5v": {"en": "ESP32, Arduino, PLC", "ja": "ESP32、Arduino、PLC"}, "pm_t": {"en": "ALGO P2P Mobile App", "ja": "ALGO P2P モバイルアプリ"}, "pm_p": {"en": "A mobile app demo for the ALGO P2P lending platform, simulating the user journey on a phone.", "ja": "ALGO P2P融資プラットフォームのモバイルアプリのデモ。スマートフォン上のユーザージャーニーを再現しています。"}, "am_t": {"en": "ALGO Admin Monitoring", "ja": "ALGO 管理監視センター"}, "am_p": {"en": "A monitoring centre for 5 real-time data streams (RabbitMQ, Redis, Pub/Sub, Realtime DB, Datafeed DB) with 12 metrics, a 60-second refresh cycle and threshold-based alerts.", "ja": "5つのリアルタイムデータストリーム（RabbitMQ、Redis、Pub/Sub、Realtime DB、Datafeed DB）を12指標・60秒間隔で監視し、閾値で自動アラートを出す監視センター。"}};
+const NOW={vi:'nay',en:'now',ja:'現在'};
+const TITLE={vi:document.title,en:'Huy Pham — AI Engineer · Business Analyst · Fintech',ja:'フイ・ファム — AIエンジニア・BA・Fintech'};
+const nodes=[...document.querySelectorAll('[data-i]')];
+nodes.forEach(n=>n._vi=n.innerHTML);
+const dated=[...document.querySelectorAll('.when,.yr,.pmeta span')].filter(n=>/nay$/.test(n.textContent.trim()));
+dated.forEach(n=>n._vi=n.textContent);
+function setLang(l){
+  if(!['vi','en','ja'].includes(l)) l='vi';
+  nodes.forEach(n=>{const d=I18N[n.dataset.i];n.innerHTML=(l==='vi'||!d)?n._vi:d[l]});
+  dated.forEach(n=>n.textContent=n._vi.replace(/nay$/,NOW[l]));
+  root.lang=l; document.title=TITLE[l];
+  document.querySelectorAll('.seg button').forEach(b=>b.classList.toggle('on',b.dataset.lang===l));
+  try{localStorage.setItem('pqh-lang',l)}catch(_){}
+}
+document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.lang)));
+let saved='vi';try{saved=localStorage.getItem('pqh-lang')||'vi'}catch(_){}
+setLang(saved);
+
+// ===== Modern layer =====
+{
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+// neural-network background
+const cv=document.getElementById('bg'),cx=cv.getContext('2d');
+let W,H,pts=[],mouse={x:-999,y:-999},col='16,185,129';
+function readCol(){col=document.documentElement.getAttribute('data-mode')==='light'?'5,150,105':'16,185,129'}
+function size(){const d=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;cv.style.width=W+'px';cv.style.height=H+'px';cx.setTransform(d,0,0,d,0,0);
+  const n=Math.round(Math.min(90,W*H/16000));pts=Array.from({length:n},()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.25,vy:(Math.random()-.5)*.25}))}
+function frame(){
+  cx.clearRect(0,0,W,H);
+  for(const p of pts){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1}
+  for(let i=0;i<pts.length;i++){const a=pts[i];
+    for(let j=i+1;j<pts.length;j++){const b=pts[j],dx=a.x-b.x,dy=a.y-b.y,d=dx*dx+dy*dy;
+      if(d<15000){cx.strokeStyle=`rgba(${col},${(1-d/15000)*.18})`;cx.lineWidth=1;cx.beginPath();cx.moveTo(a.x,a.y);cx.lineTo(b.x,b.y);cx.stroke()}}
+    const mx=a.x-mouse.x,my=a.y-mouse.y,md=mx*mx+my*my;
+    if(md<26000){cx.strokeStyle=`rgba(${col},${(1-md/26000)*.45})`;cx.beginPath();cx.moveTo(a.x,a.y);cx.lineTo(mouse.x,mouse.y);cx.stroke()}
+    cx.fillStyle=`rgba(${col},.55)`;cx.beginPath();cx.arc(a.x,a.y,1.6,0,6.3);cx.fill()}
+  if(!RM&&!document.hidden) requestAnimationFrame(frame);
+}
+readCol();size();frame();
+addEventListener('resize',()=>{size();if(RM)frame()});
+addEventListener('pointermove',e=>{mouse.x=e.clientX;mouse.y=e.clientY});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!RM)frame()});
+new MutationObserver(()=>{readCol();if(RM)frame()}).observe(document.documentElement,{attributes:true,attributeFilter:['data-mode']});
+
+// spotlight on cards
+document.querySelectorAll('.proj,.stage,.svc>div,.sk,.a-item,.stat,.mini a,.cta-list a,.cta-main').forEach(el=>{
+  el.classList.add('spot');
+  el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect();el.style.setProperty('--mx',(e.clientX-r.left)+'px');el.style.setProperty('--my',(e.clientY-r.top)+'px')});
+});
+
+// typed roles
+const ty=document.querySelector('.typed');
+const ROLES=['AI Engineer','Business Analyst','Founder @ FlowMate','Fintech Builder','Future Product Manager'];
+if(ty){ if(RM){ty.textContent=ROLES[0]} else {let r=0,i=0,del=false;
+  (function step(){const w=ROLES[r];ty.textContent=w.slice(0,i);
+    if(!del&&i<w.length){i++;setTimeout(step,70)} else if(!del){del=true;setTimeout(step,1600)}
+    else if(i>0){i--;setTimeout(step,35)} else {del=false;r=(r+1)%ROLES.length;setTimeout(step,300)}})()}}
+
+// count-up stats
+function countUp(){document.querySelectorAll('.stat b').forEach(b=>{
+  const node=[...b.childNodes].find(n=>n.nodeType===3&&/\d/.test(n.textContent)); if(!node) return;
+  if(!node._orig) node._orig=node.textContent; const m=node._orig.match(/([\d.]+)(.*)/); if(!m||RM) return;
+  const end=parseFloat(m[1]),dec=(m[1].split('.')[1]||'').length,t0=performance.now();
+  (function f(t){const k=Math.min(1,(t-t0)/900),v=end*(1-Math.pow(1-k,3));node.textContent=v.toFixed(dec)+m[2];if(k<1)requestAnimationFrame(f)})(t0);
+})}
+countUp();
+document.querySelectorAll('.topnav a[href="#about"]').forEach(a=>a.addEventListener('click',countUp));
+}
+
+// ===== Email =====
+{
+const SUBJ={vi:'Liên hệ từ portfolio',en:'Contact from your portfolio',ja:'ポートフォリオからのお問い合わせ'};
+const mobile=/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
+document.querySelectorAll('.js-mail').forEach(a=>{
+  const to=a.getAttribute('href').replace('mailto:','').split('?')[0];
+  a.addEventListener('click',e=>{
+    const sub=encodeURIComponent(SUBJ[document.documentElement.lang]||SUBJ.vi);
+    if(mobile){a.href='mailto:'+to+'?subject='+sub;return}
+    e.preventDefault();
+    window.open('https://mail.google.com/mail/?view=cm&fs=1&to='+encodeURIComponent(to)+'&su='+sub,'_blank','noopener');
+  });
+});
+}
+</script>
+</body>
+</html>
