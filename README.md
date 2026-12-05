@@ -1,6 +1,6 @@
 # tonypham-hp.github.io
 
-Portfolio cá nhân của Huy Phạm (Phạm Quang Huy · Tony). Trang tĩnh, không cần build.
+Portfolio cá nhân của Huy Phạm
 
 ## Cấu trúc
 
@@ -10,14 +10,6 @@ avatar.jpg        ảnh đại diện
 images/           ảnh dự án, thành tích, logo đối tác
 .nojekyll         để GitHub Pages phục vụ file nguyên trạng
 ```
-
-## Đưa lên GitHub Pages
-
-1. Trên GitHub, tạo repo **Public** tên đúng là `tonypham-hp.github.io`.
-2. Giải nén file zip, vào repo chọn **Add file → Upload files**, kéo **toàn bộ nội dung bên trong** thư mục (không kéo cả thư mục ngoài) rồi **Commit changes**.
-   - File `.nojekyll` bị ẩn trên một số máy. Nếu không thấy thì bỏ qua, trang vẫn chạy.
-3. Vào **Settings → Pages → Build and deployment**: Source = *Deploy from a branch*, Branch = `main` / `(root)` → **Save**.
-4. Đợi 1–2 phút rồi mở https://tonypham-hp.github.io
 
 ## Sửa nhanh
 
