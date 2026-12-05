@@ -20,4 +20,3 @@ images/           ảnh dự án, thành tích, logo đối tác
 | Ảnh đại diện | Thay `avatar.jpg`, giữ nguyên tên file |
 | Thêm dự án | Copy một khối `<article class="proj">`, ảnh để trong `images/` |
 
-Sau mỗi lần sửa, upload lại file đã sửa lên repo, GitHub tự cập nhật trang sau khoảng 1 phút.
